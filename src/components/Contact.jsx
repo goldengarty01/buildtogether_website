@@ -45,6 +45,15 @@ export default function Contact() {
         body: JSON.stringify(Object.fromEntries(new FormData(form))),
       })
       const data = await response.json()
+      if (data.code === 'NOT_CONFIGURED') {
+        // ERPNext not connected yet: hand the message to the visitor's email app instead
+        const values = Object.fromEntries(new FormData(form))
+        const body = FIELDS.map((f) => `${f.label}: ${values[f.name] || '-'}`).join('\n')
+        window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Website enquiry')}&body=${encodeURIComponent(body)}`
+        setState({ sending: false, ok: true, text: 'Your email app has opened with your message. Please press Send there.' })
+        setAttempt((n) => n + 1)
+        return
+      }
       setState({ sending: false, ok: data.ok, text: data.ok ? 'Thank you. We have received your enquiry.' : data.message })
       if (data.ok) form.reset()
     } catch {

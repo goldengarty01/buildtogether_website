@@ -41,6 +41,10 @@ export async function handleEnquiry(request, env) {
   }
 
   const { ERPNEXT_URL, ERPNEXT_API_KEY, ERPNEXT_API_SECRET } = env
+  if (!ERPNEXT_URL || !ERPNEXT_API_KEY || !ERPNEXT_API_SECRET) {
+    // not connected to ERPNext yet: the form falls back to the visitor's email app
+    return json({ ok: false, code: 'NOT_CONFIGURED', message: FAILED }, 503)
+  }
   try {
     const response = await fetch(`${ERPNEXT_URL}/api/method/buildtogether.website.public.submit_enquiry`, {
       method: 'POST',

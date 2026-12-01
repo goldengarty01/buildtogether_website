@@ -49,6 +49,19 @@ function useRequest(fn, arg) {
 
 const nothing = async () => ({ ok: false })
 
+// While the website isn't connected to ERPNext yet (no API keys on the server), point to the public
+// HRMS jobs page on the company's Frappe site: same openings, and applications land in ERPNext.
+const JOBS_PORTAL = 'https://buildtogether.frappe.cloud/jobs'
+const notConnected = (res) => res.error?.code === 'NOT_CONFIGURED'
+
+function JobsPortalLink() {
+  return (
+    <a href={JOBS_PORTAL} className="cr-btn cr-btn--primary" target="_blank" rel="noopener noreferrer">
+      View Job Openings <ArrowRight size={16} />
+    </a>
+  )
+}
+
 /** "Tech - B · Intern · Remote" */
 const metaLine = (job) => [job.department, job.employment_type, job.location].filter(Boolean).join(' · ')
 
@@ -119,6 +132,8 @@ function CareersList() {
             <div key={i} className="cr-card cr-card--skeleton" />
           ))}
         </div>
+      ) : notConnected(res) ? (
+        <JobsPortalLink />
       ) : !res.ok ? (
         <div className="cr-empty" role="alert">
           <p>{res.error?.message}</p>
@@ -181,6 +196,15 @@ function CareerJob({ slug }) {
     return (
       <div className="container cr-page" aria-busy="true">
         <BackLink />
+      </div>
+    )
+  }
+
+  if (!job && notConnected(res)) {
+    return (
+      <div className="container cr-page">
+        <h1 className="cr-h1">Job Openings</h1>
+        <JobsPortalLink />
       </div>
     )
   }
