@@ -1,0 +1,85 @@
+/* Overlay: under the navbar (z-index 50), over the page. Geometry is set per frame in the JSX. */
+.logo-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+}
+
+/* blur + dim over the whole page, with the two squares cut out of it:
+   full layer minus (square 1 + square 2) */
+.logo-transition__veil {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: rgba(11, 19, 36, 0.5);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  --g: linear-gradient(#000, #000);
+  -webkit-mask-image: var(--g), var(--g), var(--g);
+  mask-image: var(--g), var(--g), var(--g);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-composite: source-out, source-over;
+  mask-composite: subtract, add;
+}
+
+.logo-transition__marks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.logo-transition__sq {
+  stroke-width: 1.5;
+}
+
+.logo-transition__sq--a {
+  fill: var(--orange-500);
+  stroke: var(--orange-400);
+}
+
+.logo-transition__sq--b {
+  fill: var(--orange-400);
+  stroke: var(--orange-400);
+}
+
+.logo-transition__name {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #fff;
+  white-space: nowrap;
+}
+
+/* ---------- the heading it hands over to ---------- */
+
+/* set by LogoTransition only (so without JS the heading is always visible) */
+.reveal-pending > * {
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(8px);
+}
+
+.reveal-pending.is-revealed > * {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+  transition:
+    opacity 0.7s cubic-bezier(0.215, 0.61, 0.355, 1),
+    transform 0.8s cubic-bezier(0.215, 0.61, 0.355, 1),
+    filter 0.7s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.reveal-pending.is-revealed > :nth-child(2) {
+  transition-delay: 0.1s;
+}
+
+.reveal-pending.is-revealed > :nth-child(3) {
+  transition-delay: 0.22s;
+}

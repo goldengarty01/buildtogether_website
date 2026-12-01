@@ -46,9 +46,10 @@
     linear-gradient(
       90deg,
       rgba(var(--vsc-bg), 0.96) 0%,
-      rgba(var(--vsc-bg), 0.88) 35%,
-      rgba(var(--vsc-bg), 0.35) 65%,
-      rgba(var(--vsc-bg), 0.12) 100%
+      rgba(var(--vsc-bg), 0.9) 42%,
+      rgba(var(--vsc-bg), 0.6) 58%,
+      rgba(var(--vsc-bg), 0.22) 76%,
+      rgba(var(--vsc-bg), 0.1) 100%
     ),
     linear-gradient(180deg, rgba(var(--vsc-bg), 0.55) 0%, transparent 22%, transparent 70%, var(--page-bg) 100%);
 }

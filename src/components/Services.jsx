@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { ArrowRight } from './Icons.jsx'
 import ServiceVisual from './ServiceVisual.jsx'
+import LogoTransition from './LogoTransition.jsx'
 import './Services.css'
 
 const services = [
@@ -99,12 +100,15 @@ function useStackProgress(listRef) {
 
 export default function Services() {
   const listRef = useRef(null)
+  const headerRef = useRef(null)
   useStackProgress(listRef)
 
   return (
     <section className="services" id="services" data-theme-section="dark">
+      {/* coming from the hero: the Build Together mark appears, the page blurs, the heading rises in */}
+      <LogoTransition targetRef={headerRef} />
       <div className="container">
-        <header className="services__header">
+        <header className="services__header" ref={headerRef}>
           <p className="services__kicker">What We Do</p>
           <h2 className="services__title">Services Built Around Your Vision</h2>
           <div className="services__intro">

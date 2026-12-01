@@ -32,3 +32,125 @@ export function WhatsAppIcon({ size = 22 }) {
     </svg>
   )
 }
+
+function Line({ size, children }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {children}
+    </svg>
+  )
+}
+
+export function CheckIcon({ size = 16 }) {
+  return (
+    <Line size={size}>
+      <path d="m5 12.5 4.5 4.5L19 7.5" />
+    </Line>
+  )
+}
+
+export function ArrowLeft({ size = 18 }) {
+  return (
+    <Line size={size}>
+      <path d="M19 12H5M11 6l-6 6 6 6" />
+    </Line>
+  )
+}
+
+/* ---------- careers ---------- */
+
+export function CodeIcon({ size = 24 }) {
+  return <Line size={size}><path d="m16 18 6-6-6-6M8 6l-6 6 6 6" /></Line>
+}
+
+export function ServerIcon({ size = 24 }) {
+  return (
+    <Line size={size}>
+      <rect width="20" height="8" x="2" y="2" rx="2" />
+      <rect width="20" height="8" x="2" y="14" rx="2" />
+      <path d="M6 6h.01M6 18h.01" />
+    </Line>
+  )
+}
+
+export function PaletteIcon({ size = 24 }) {
+  return (
+    <Line size={size}>
+      <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.83-.44-1.12-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2Z" />
+      <path d="M13.5 6.5h.01M17.5 10.5h.01M8.5 7.5h.01M6.5 12.5h.01" />
+    </Line>
+  )
+}
+
+export function ChipIcon({ size = 24 }) {
+  return (
+    <Line size={size}>
+      <rect x="4" y="4" width="16" height="16" rx="2" />
+      <rect x="9" y="9" width="6" height="6" />
+      <path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2" />
+    </Line>
+  )
+}
+
+export function MegaphoneIcon({ size = 24 }) {
+  return (
+    <Line size={size}>
+      <path d="m3 11 18-5v12L3 14v-3Z" />
+      <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" />
+    </Line>
+  )
+}
+
+export function ChartIcon({ size = 24 }) {
+  return <Line size={size}><path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3" /></Line>
+}
+
+export function BriefcaseIcon({ size = 16 }) {
+  return (
+    <Line size={size}>
+      <rect x="3" y="7" width="18" height="13" rx="2" />
+      <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18" />
+    </Line>
+  )
+}
+
+export function MapPinIcon({ size = 16 }) {
+  return (
+    <Line size={size}>
+      <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" />
+      <circle cx="12" cy="9.5" r="2.5" />
+    </Line>
+  )
+}
+
+export function UploadIcon({ size = 24 }) {
+  return (
+    <Line size={size}>
+      <path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2M12 12v9" />
+      <path d="m16 16-4-4-4 4" />
+    </Line>
+  )
+}
+
+export function FileIcon({ size = 20 }) {
+  return (
+    <Line size={size}>
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+      <path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8" />
+    </Line>
+  )
+}
+
+export function CloseIcon({ size = 16 }) {
+  return <Line size={size}><path d="M18 6 6 18M6 6l12 12" /></Line>
+}
+
+export function SendIcon({ size = 16 }) {
+  return (
+    <Line size={size}>
+      <path d="m22 2-7 20-4-9-9-4Z" />
+      <path d="M22 2 11 13" />
+    </Line>
+  )
+}

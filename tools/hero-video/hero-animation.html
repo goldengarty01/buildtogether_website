@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hero background animation</title>
+<style>
+  html, body { margin: 0; background: #0b1324; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+/*
+ * Hero background: "systems connecting".
+ * Module panels (abstract software screens, no text) linked by curves; orange light travels
+ * between them and lights the panel it reaches. Everything is a function of time with a
+ * whole number of cycles per LOOP seconds, so frame 0 and frame LOOP*fps are identical and
+ * the video loops without a jump. Open this file in a browser to preview it live;
+ * tools/hero-video/render.cjs renders it to video with window.draw(t).
+ */
+const W = 1920, H = 1080, LOOP = 20, TAU = Math.PI * 2
+const canvas = document.getElementById('c')
+const ctx = canvas.getContext('2d')
+
+const C = {
+  bg: '#0b1324', deep: '#060b16', panel: 'rgba(18, 28, 51, 0.92)', panelFar: 'rgba(18, 28, 51, 0.6)',
+  orange: [238, 138, 60], orangeLight: [244, 162, 97], blue: [91, 141, 239],
+}
+const rgba = ([r, g, b], a) => `rgba(${r}, ${g}, ${b}, ${a})`
+
+// deterministic random so every render is identical
+function mulberry32(seed) {
+  return () => {
+    seed |= 0; seed = (seed + 0x6d2b79f5) | 0
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+const rand = mulberry32(20261201)
+const between = (a, b) => a + rand() * (b - a)
+const pick = (arr) => arr[Math.floor(rand() * arr.length)]
+const smooth = (e0, e1, x) => { const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t) }
+const frac = (x) => x - Math.floor(x)
+
+/* ---------- scene ---------- */
+
+// panels placed at random in the right half (the headline sits on the left; on laptops the
+// video is cropped from the left, so keep clear of it), never overlapping
+const panels = []
+const overlaps = (q) =>
+  panels.some((o) => Math.abs(o.x - q.x) < (o.w + q.w) / 2 + 70 && Math.abs(o.y - q.y) < (o.h + q.h) / 2 + 60)
+for (let tries = 0; panels.length < 12 && tries < 6000; tries++) {
+  const far = panels.length >= 8
+  const w = far ? between(130, 170) : between(180, 240), h = far ? between(85, 110) : between(110, 145)
+  const q = {
+    x: between(960 + w / 2, W - 60 - w / 2), y: between(110 + h / 2, H - 90 - h / 2), w, h, far,
+    kind: pick(['list', 'list', 'chart', 'bars', 'progress']),
+    lines: Array.from({ length: 3 }, () => between(0.35, 0.9)),
+    bars: Array.from({ length: 6 }, () => between(0.25, 1)),
+    chart: Array.from({ length: 8 }, () => between(0.2, 0.9)),
+    progress: between(0.35, 0.85),
+    float: { k: pick([1, 2]), phase: rand() * TAU, amp: between(4, 8) },
+    glow: 0,
+  }
+  if (!overlaps(q)) panels.push(q)
+}
+// a few dim panels behind the headline area for depth
+for (let i = 0; i < 4; i++) {
+  panels.push({
+    x: between(80, 560), y: between(120, 960), w: between(120, 170), h: between(80, 110), far: true, dim: true,
+    kind: 'list', lines: [0.7, 0.5, 0.8], bars: [], chart: [], progress: 0.5,
+    float: { k: 1, phase: rand() * TAU, amp: 5 }, glow: 0,
+  })
+}
+
+const near = panels.filter((p) => !p.dim)
+// connect each panel to its nearest neighbour to the right, only where the curve flows left to right
+const edges = []
+for (const a of near) {
+  const targets = near
+    .filter((b) => b.x - a.x > (a.w + b.w) / 2 + 60 && Math.abs(b.y - a.y) < (b.x - a.x) * 0.75)
+    .sort((p, q) => Math.hypot(p.x - a.x, p.y - a.y) - Math.hypot(q.x - a.x, q.y - a.y))
+    .slice(0, rand() < 0.3 ? 2 : 1)
+  for (const b of targets) {
+    if (Math.hypot(b.x - a.x, b.y - a.y) > 600) continue
+    // one pulse per link, one or two trips per loop
+    edges.push({ a, b, pulses: [{ speed: pick([1, 1, 2]), offset: rand() }] })
+  }
+}
+
+const particles = Array.from({ length: 70 }, () => ({
+  x: between(0, W), y: between(0, H), r: between(0.8, 2.2), a: between(0.06, 0.22),
+  orbit: between(10, 40), k: pick([1, 2]), phase: rand() * TAU, warm: rand() < 0.35,
+}))
+const blobs = [
+  { x: 1350, y: 520, r: 520, color: C.orange, a: 0.07, k: 1 },
+  { x: 1700, y: 180, r: 380, color: C.blue, a: 0.05, k: 1 },
+  { x: 980, y: 900, r: 420, color: C.orange, a: 0.04, k: 2 },
+]
+
+/* ---------- drawing ---------- */
+
+function panelPos(p, t) {
+  const f = p.float
+  return { x: p.x, y: p.y + f.amp * Math.sin(TAU * f.k * (t / LOOP) + f.phase) }
+}
+
+function curve(edge, t) {
+  const A = panelPos(edge.a, t), B = panelPos(edge.b, t)
+  const x0 = A.x + edge.a.w / 2, y0 = A.y, x3 = B.x - edge.b.w / 2, y3 = B.y
+  const dx = Math.max(60, (x3 - x0) * 0.55)
+  return [x0, y0, x0 + dx, y0, x3 - dx, y3, x3, y3]
+}
+function bez([x0, y0, x1, y1, x2, y2, x3, y3], s) {
+  const u = 1 - s
+  return [
+    u * u * u * x0 + 3 * u * u * s * x1 + 3 * u * s * s * x2 + s * s * s * x3,
+    u * u * u * y0 + 3 * u * u * s * y1 + 3 * u * s * s * y2 + s * s * s * y3,
+  ]
+}
+
+function roundRect(x, y, w, h, r) {
+  ctx.beginPath()
+  ctx.moveTo(x + r, y)
+  ctx.arcTo(x + w, y, x + w, y + h, r)
+  ctx.arcTo(x + w, y + h, x, y + h, r)
+  ctx.arcTo(x, y + h, x, y, r)
+  ctx.arcTo(x, y, x + w, y, r)
+  ctx.closePath()
+}
+
+function drawPanel(p, t) {
+  const { x, y } = panelPos(p, t)
+  const left = x - p.w / 2, top = y - p.h / 2
+  const alpha = p.dim ? 0.35 : p.far ? 0.6 : 1
+  ctx.save()
+  ctx.globalAlpha = alpha
+  if (p.far) ctx.filter = 'blur(1.5px)'
+
+  // glow when a pulse arrives
+  if (p.glow > 0.01) {
+    ctx.shadowColor = rgba(C.orange, 0.55 * p.glow)
+    ctx.shadowBlur = 40 * p.glow
+  }
+  roundRect(left, top, p.w, p.h, 14)
+  ctx.fillStyle = p.far ? C.panelFar : C.panel
+  ctx.fill()
+  ctx.shadowBlur = 0
+  ctx.lineWidth = 1.2
+  ctx.strokeStyle = p.glow > 0.01 ? rgba(C.orangeLight, 0.18 + 0.55 * p.glow) : 'rgba(255, 255, 255, 0.10)'
+  ctx.stroke()
+
+  // top highlight, like a glass edge
+  ctx.beginPath(); ctx.moveTo(left + 14, top + 0.6); ctx.lineTo(left + p.w - 14, top + 0.6)
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.10)'; ctx.stroke()
+
+  // header: status dot + title bar
+  const pad = 16
+  ctx.beginPath(); ctx.arc(left + pad + 4, top + pad + 4, 4, 0, TAU)
+  ctx.fillStyle = rgba(C.orange, 0.35 + 0.65 * p.glow); ctx.fill()
+  roundRect(left + pad + 16, top + pad + 1, p.w * 0.38, 6, 3)
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.16)'; ctx.fill()
+
+  const bodyTop = top + pad + 24, bodyH = p.h - (pad + 24) - pad, bodyW = p.w - pad * 2
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.08)'
+  if (p.kind === 'list' || p.far) {
+    p.lines.forEach((l, i) => {
+      const ly = bodyTop + i * Math.min(16, bodyH / 3)
+      if (ly + 5 < top + p.h - pad + 4) { roundRect(left + pad, ly, bodyW * l, 5, 2.5); ctx.fill() }
+    })
+  } else if (p.kind === 'bars') {
+    const bw = bodyW / p.bars.length
+    p.bars.forEach((b, i) => {
+      const live = 0.85 + 0.15 * Math.sin(TAU * (t / LOOP) * 2 + i)
+      const bh = bodyH * b * live
+      roundRect(left + pad + i * bw + 2, bodyTop + bodyH - bh, bw - 6, bh, 2)
+      ctx.fillStyle = i === p.bars.length - 1 ? rgba(C.orange, 0.55) : 'rgba(255, 255, 255, 0.12)'
+      ctx.fill()
+    })
+  } else if (p.kind === 'chart') {
+    ctx.beginPath()
+    p.chart.forEach((v, i) => {
+      const wave = 0.06 * Math.sin(TAU * (t / LOOP) + i * 0.8)
+      const px = left + pad + (bodyW * i) / (p.chart.length - 1)
+      const py = bodyTop + bodyH * (1 - Math.min(1, Math.max(0, v + wave)))
+      i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)
+    })
+    ctx.strokeStyle = rgba(C.orangeLight, 0.7); ctx.lineWidth = 1.8; ctx.stroke()
+  } else if (p.kind === 'progress') {
+    roundRect(left + pad, bodyTop + 2, bodyW * 0.6, 5, 2.5); ctx.fill()
+    roundRect(left + pad, bodyTop + bodyH - 8, bodyW, 6, 3); ctx.fillStyle = 'rgba(255, 255, 255, 0.08)'; ctx.fill()
+    const fill = p.progress + 0.1 * Math.sin(TAU * (t / LOOP))
+    roundRect(left + pad, bodyTop + bodyH - 8, bodyW * fill, 6, 3); ctx.fillStyle = rgba(C.orange, 0.7); ctx.fill()
+  }
+  ctx.restore()
+}
+
+function drawPulse(c, s) {
+  const fade = smooth(0, 0.08, s) * (1 - smooth(0.94, 1, s))
+  if (fade <= 0) return
+  for (let j = 18; j >= 0; j--) {
+    const sj = s - j * 0.008
+    if (sj < 0) continue
+    const [px, py] = bez(c, sj)
+    const k = 1 - j / 19
+    ctx.beginPath(); ctx.arc(px, py, 1.2 + 2.2 * k, 0, TAU)
+    ctx.fillStyle = rgba(C.orangeLight, 0.55 * k * k * fade); ctx.fill()
+  }
+  const [hx, hy] = bez(c, s)
+  const g = ctx.createRadialGradient(hx, hy, 0, hx, hy, 18)
+  g.addColorStop(0, rgba([255, 214, 170], 0.95 * fade))
+  g.addColorStop(0.25, rgba(C.orange, 0.35 * fade))
+  g.addColorStop(1, rgba(C.orange, 0))
+  ctx.fillStyle = g
+  ctx.beginPath(); ctx.arc(hx, hy, 18, 0, TAU); ctx.fill()
+}
+
+// fine grain to stop banding in the dark gradients after video compression
+const grain = (() => {
+  const g = document.createElement('canvas'); g.width = g.height = 256
+  const gx = g.getContext('2d'), img = gx.createImageData(256, 256), r = mulberry32(7)
+  for (let i = 0; i < img.data.length; i += 4) { const v = r() * 255; img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 10 }
+  gx.putImageData(img, 0, 0); return g
+})()
+
+function draw(t) {
+  const phase = TAU * (t / LOOP)
+  ctx.setTransform(1, 0, 0, 1, 0, 0)
+  ctx.filter = 'none'
+
+  // background
+  const bg = ctx.createLinearGradient(0, 0, W, H)
+  bg.addColorStop(0, C.deep); bg.addColorStop(0.55, C.bg); bg.addColorStop(1, '#0e1a33')
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H)
+
+  // slow colour blobs
+  for (const b of blobs) {
+    const bx = b.x + 60 * Math.cos(phase * b.k), by = b.y + 40 * Math.sin(phase * b.k)
+    const g = ctx.createRadialGradient(bx, by, 0, bx, by, b.r)
+    g.addColorStop(0, rgba(b.color, b.a)); g.addColorStop(1, rgba(b.color, 0))
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H)
+  }
+
+  // camera: slow drift and breathing zoom, one cycle per loop
+  const camX = 26 * Math.sin(phase), camY = 14 * Math.sin(phase + 1.3), zoom = 1.035 + 0.02 * Math.sin(phase + 0.6)
+
+  // dot grid, half parallax
+  ctx.save()
+  ctx.translate(W / 2 + camX * 0.5, H / 2 + camY * 0.5); ctx.scale(zoom, zoom); ctx.translate(-W / 2, -H / 2)
+  for (let gx = -48; gx < W + 48; gx += 48) {
+    for (let gy = -48; gy < H + 48; gy += 48) {
+      const d = Math.hypot(gx - 1300, gy - 540) / 900
+      const a = 0.075 * (1 - Math.min(1, d))
+      if (a < 0.008) continue
+      ctx.fillStyle = `rgba(255, 255, 255, ${a})`; ctx.fillRect(gx, gy, 1.6, 1.6)
+    }
+  }
+  ctx.restore()
+
+  // world layer
+  ctx.save()
+  ctx.translate(W / 2 + camX, H / 2 + camY); ctx.scale(zoom, zoom); ctx.translate(-W / 2, -H / 2)
+
+  for (const p of panels) p.glow = 0
+  const curves = edges.map((e) => curve(e, t))
+
+  // connections
+  edges.forEach((e, i) => {
+    const [x0, y0, x1, y1, x2, y2, x3, y3] = curves[i]
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.bezierCurveTo(x1, y1, x2, y2, x3, y3)
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.07)'; ctx.lineWidth = 1.2; ctx.stroke()
+    // end points
+    for (const [ex, ey] of [[x0, y0], [x3, y3]]) {
+      ctx.beginPath(); ctx.arc(ex, ey, 2.4, 0, TAU); ctx.fillStyle = 'rgba(255, 255, 255, 0.22)'; ctx.fill()
+    }
+    // arrival glow on the target panel: peaks as a pulse lands, fades after
+    for (const pulse of e.pulses) {
+      const s = frac((t / LOOP) * pulse.speed + pulse.offset)
+      const dist = Math.min(Math.abs(1 - s), s) // circular distance to arrival
+      e.b.glow = Math.max(e.b.glow, Math.exp(-((dist / 0.07) ** 2)))
+    }
+  })
+
+  for (const p of panels) if (p.far) drawPanel(p, t)
+  edges.forEach((e, i) => e.pulses.forEach((pulse) => drawPulse(curves[i], frac((t / LOOP) * pulse.speed + pulse.offset))))
+  for (const p of panels) if (!p.far) drawPanel(p, t)
+  ctx.restore()
+
+  // floating particles
+  for (const q of particles) {
+    const px = q.x + q.orbit * Math.cos(phase * q.k + q.phase), py = q.y + q.orbit * Math.sin(phase * q.k + q.phase)
+    ctx.beginPath(); ctx.arc(px, py, q.r, 0, TAU)
+    ctx.fillStyle = q.warm ? rgba(C.orangeLight, q.a) : `rgba(200, 215, 255, ${q.a * 0.7})`; ctx.fill()
+  }
+
+  // soft light sweep across the frame, invisible at the loop point
+  const sweep = frac(t / LOOP), sweepA = Math.sin(Math.PI * sweep) ** 2 * 0.05
+  const sx = -600 + sweep * (W + 1200)
+  const sg = ctx.createLinearGradient(sx - 300, 0, sx + 300, H)
+  sg.addColorStop(0, 'rgba(255, 255, 255, 0)'); sg.addColorStop(0.5, `rgba(255, 236, 214, ${sweepA})`); sg.addColorStop(1, 'rgba(255, 255, 255, 0)')
+  ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H)
+
+  // vignette
+  const v = ctx.createRadialGradient(W * 0.62, H * 0.5, H * 0.25, W * 0.62, H * 0.5, W * 0.75)
+  v.addColorStop(0, 'rgba(6, 11, 22, 0)'); v.addColorStop(1, 'rgba(6, 11, 22, 0.75)')
+  ctx.fillStyle = v; ctx.fillRect(0, 0, W, H)
+
+  // grain, shifted per frame
+  const frame = Math.round(t * 30)
+  ctx.save(); ctx.globalAlpha = 1
+  ctx.translate(-((frame * 37) % 256), -((frame * 91) % 256))
+  ctx.fillStyle = ctx.createPattern(grain, 'repeat'); ctx.fillRect(0, 0, W + 256, H + 256)
+  ctx.restore()
+}
+
+window.draw = draw
+window.LOOP = LOOP
+
+// live preview when opened directly (the renderer sets ?render)
+if (!location.search.includes('render')) {
+  const start = performance.now()
+  const tick = (now) => { draw(((now - start) / 1000) % LOOP); requestAnimationFrame(tick) }
+  requestAnimationFrame(tick)
+} else {
+  draw(0)
+}
+</script>
+</body>
+</html>

@@ -2,6 +2,12 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // apply the saved light/dark choice before the page paints (see ThemeToggle.jsx)
+      try {
+        if (localStorage.getItem('bt-scheme') === 'light') document.documentElement.dataset.scheme = 'light'
+      } catch (e) {}
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Build Together | Simplifying Tech for Visionary Founders</title>

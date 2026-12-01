@@ -1,7 +1,19 @@
 import { useEffect, useState } from 'react'
 
 // Pages this site renders itself; any other link is left to the browser.
-const ROUTES = ['/', '/about']
+const ROUTES = ['/', '/about', '/careers', '/contact']
+// /careers/<job-slug> and /careers/<job-slug>/applied
+const CAREER_JOB = /^\/careers\/([a-z0-9-]+)(\/applied)?\/?$/
+
+export function isAppRoute(pathname) {
+  return ROUTES.includes(pathname) || CAREER_JOB.test(pathname)
+}
+
+/** Splits a careers path into { slug, applied }; null when it isn't a job page. */
+export function matchCareerJob(pathname) {
+  const m = pathname.match(CAREER_JOB)
+  return m ? { slug: m[1], applied: Boolean(m[2]) } : null
+}
 
 function scrollAfterNavigate(hash) {
   // wait for the new page to render before looking for the anchor
@@ -14,7 +26,8 @@ function scrollAfterNavigate(hash) {
   )
 }
 
-export function navigate(to) {
+/** `state` is kept in history.state, e.g. to hand the success page what was just submitted. */
+export function navigate(to, state = null) {
   const url = new URL(to, window.location.href)
   if (url.pathname === window.location.pathname && url.hash) {
     // same page, just jump to the section
@@ -22,7 +35,7 @@ export function navigate(to) {
     window.history.pushState(null, '', url)
     return
   }
-  window.history.pushState(null, '', url)
+  window.history.pushState(state, '', url)
   window.dispatchEvent(new Event('locationchange'))
   scrollAfterNavigate(url.hash)
 }
@@ -39,7 +52,7 @@ export function usePath() {
       const a = e.target.closest('a[href]')
       if (!a || a.target || a.hasAttribute('download')) return
       const url = new URL(a.href, window.location.href)
-      if (url.origin !== window.location.origin || !ROUTES.includes(url.pathname)) return
+      if (url.origin !== window.location.origin || !isAppRoute(url.pathname)) return
       e.preventDefault()
       navigate(url.pathname + url.hash)
     }

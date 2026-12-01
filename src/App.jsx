@@ -4,6 +4,9 @@ import Hero from './components/Hero.jsx'
 import Services from './components/Services.jsx'
 import WhoWeWorkWith from './components/WhoWeWorkWith.jsx'
 import Blog from './components/Blog.jsx'
+import Careers from './components/Careers.jsx'
+import Contact from './components/Contact.jsx'
+import ThemeToggle from './components/ThemeToggle.jsx'
 import usePageTheme from './hooks/usePageTheme.js'
 import Ambient from './components/Ambient.jsx'
 import { WhatsAppIcon } from './components/Icons.jsx'
@@ -29,7 +32,18 @@ function App() {
     <>
       <Ambient />
       <Navbar path={path} />
-      <main>{path === '/about' ? <About /> : <Home />}</main>
+      <main>
+        {path === '/about' ? (
+          <About />
+        ) : path === '/contact' ? (
+          <Contact />
+        ) : path.startsWith('/careers') ? (
+          <Careers path={path} />
+        ) : (
+          <Home />
+        )}
+      </main>
+      <ThemeToggle />
       <a
         className="chat-fab"
         href="https://wa.me/919830675002"

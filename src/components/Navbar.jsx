@@ -18,7 +18,11 @@ const links = [
   { label: 'Services', href: '/#services', children: services },
   { label: 'Who We Work With', href: '/#who-we-work-with' },
   { label: 'Blogs', href: '/#blog' },
+  { label: 'Careers', href: '/careers' },
 ]
+
+// "/careers" stays highlighted on its job and success pages too
+const isActive = (href, path) => href === path || (href !== '/' && !href.includes('#') && path.startsWith(`${href}/`))
 
 export default function Navbar({ path }) {
   const [scrolled, setScrolled] = useState(false)
@@ -65,14 +69,14 @@ export default function Navbar({ path }) {
               <a
                 key={link.label}
                 href={link.href}
-                className={`nav__link ${link.href === path ? 'is-active' : ''}`}
+                className={`nav__link ${isActive(link.href, path) ? 'is-active' : ''}`}
                 aria-current={link.href === path ? 'page' : undefined}
               >
                 {link.label}
               </a>
             ),
           )}
-          <a href="#contact" className="btn btn-primary nav__cta">
+          <a href="/contact" className="btn btn-primary nav__cta">
             Book a Call <ArrowRight size={16} />
           </a>
         </nav>

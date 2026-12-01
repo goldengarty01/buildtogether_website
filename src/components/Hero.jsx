@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight } from './Icons.jsx'
-import heroVideo from '../assets/webdemo.mp4' 
 import './Hero.css'
 
 const steps = ['Idea', 'Strategy', 'Design', 'Development', 'Growth']
@@ -16,10 +15,12 @@ const segments = [
   'NGOs',
 ]
 
-// one landscape clip for both sizes; on phones it's cropped to the centre
+// "Systems connecting" loop, rendered from tools/hero-video/hero-animation.html (no AI, no stock).
+// Phones get a lighter 720p file; it's cropped to the right of centre where the panels are.
+const POSTER = '/videos/hero-systems-poster.jpg'
 const videos = {
-  desktop: { src: heroVideo },
-  mobile: { src: heroVideo },
+  desktop: { webm: '/videos/hero-systems-1080.webm', mp4: '/videos/hero-systems-1080.mp4', poster: POSTER },
+  mobile: { mp4: '/videos/hero-systems-720.mp4', poster: POSTER },
 }
 
 function useMediaQuery(query) {
@@ -38,7 +39,7 @@ function useMediaQuery(query) {
 function HeroBackground() {
   const isMobile = useMediaQuery('(max-width: 768px)')
   const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
-  const { src, poster } = isMobile ? videos.mobile : videos.desktop
+  const { webm, mp4, poster } = isMobile ? videos.mobile : videos.desktop
 
   return (
     <div className="hero__media" aria-hidden="true">
@@ -46,8 +47,9 @@ function HeroBackground() {
         poster && <img src={poster} alt="" />
       ) : (
         // key forces a fresh <video> when switching between desktop and mobile sources
-        <video key={src} autoPlay muted loop playsInline preload="auto" poster={poster}>
-          <source src={src} type="video/mp4" />
+        <video key={mp4} autoPlay muted loop playsInline preload="auto" poster={poster}>
+          {webm && <source src={webm} type="video/webm" />}
+          <source src={mp4} type="video/mp4" />
         </video>
       )}
       <div className="hero__overlay" />
@@ -98,7 +100,7 @@ export default function Hero() {
         </p>
 
         <div className="hero__actions reveal" style={{ animationDelay: '0.8s' }}>
-          <a href="#contact" className="btn btn-primary">
+          <a href="/contact" className="btn btn-primary">
             Book a Free Clarity Session <ArrowRight />
           </a>
           <a href="#services" className="btn btn-outline">
