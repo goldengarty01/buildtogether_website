@@ -1,15 +1,16 @@
 :root {
-  --navy-950: #070d1a;
-  --navy-900: #0b1324;
-  --navy-800: #121c33;
-  --navy-700: #1c2742;
-  --orange-400: #f4a261;
-  --orange-500: #ee8a3c;
-  --orange-600: #d9732a;
-  --text: #f5f7fb;
-  --text-muted: #c3cad8;
-  --text-subtle: #8c96ab;
-  --border: rgba(255, 255, 255, 0.12);
+  /* dark palette: the redesign guide's ink navy with a bright action orange */
+  --navy-950: #0a111d;
+  --navy-900: #0e1726;
+  --navy-800: #162238;
+  --navy-700: #263452;
+  --orange-400: #ffa05c;
+  --orange-500: #ff8a3d;
+  --orange-600: #e8742a;
+  --text: #f4f6f9;
+  --text-muted: #b7c1d1;
+  --text-subtle: #8a95a8;
+  --border: rgba(183, 193, 209, 0.16);
 
   --container: 1240px;
   --gutter: clamp(16px, 4vw, 48px);
@@ -60,10 +61,11 @@ body {
 }
 
 body[data-theme='light'] {
-  --page-bg: #f6f7fb;
-  --page-fg: #0f172b;
-  --page-muted: #45556c;
-  --page-border: rgba(15, 23, 43, 0.1);
+  /* sections marked light use the teal-light palette (see theme.css) */
+  --page-bg: #f6faf9;
+  --page-fg: #0c2e2f;
+  --page-muted: #46605f;
+  --page-border: rgba(12, 46, 47, 0.12);
   --page-tint: rgba(255, 255, 255, 0.35);
 
   --glass-bg: rgba(255, 255, 255, 0.16);

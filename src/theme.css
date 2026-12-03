@@ -1,0 +1,289 @@
+/*
+ * Site colour themes.
+ * Dark (default): the redesign guide's ink navy #0E1726, cards #162238, orange #FF8A3D, links #8FB4FF.
+ *   Base values live in index.css :root; this file adds the shared button and accent rules.
+ * Light (<html data-scheme="light">, set by ThemeToggle): deep teal and orange. Background #F6FAF9,
+ *   cards #FFFFFF, text #0C2E2F, orange buttons #C2410C, teal links and highlights #127C74.
+ * Orange is the main button colour in both, and the logo keeps its own two oranges.
+ */
+
+/* ---------- shared tokens: dark page, and sections marked dark/light ---------- */
+
+body {
+  --page-surface: #162238;
+  --on-orange: #0e1726;
+  --link: #8fb4ff;
+  --highlight: var(--orange-500);
+}
+
+body[data-theme='light'] {
+  --page-surface: #ffffff;
+  --link: #127c74;
+  --highlight: #127c74;
+}
+
+/* ---------- buttons: solid orange primary, flat secondary ---------- */
+
+.btn {
+  background: var(--page-surface);
+  border: 1px solid var(--page-border);
+  color: var(--page-fg);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.btn:hover {
+  border-color: var(--page-muted);
+}
+
+.btn-primary,
+.hero .btn-primary {
+  background: var(--orange-500);
+  border-color: var(--orange-500);
+  color: var(--on-orange);
+  box-shadow: none;
+}
+
+.btn-primary svg,
+.hero .btn-primary svg {
+  color: var(--on-orange);
+}
+
+.btn-primary:hover,
+.hero .btn-primary:hover {
+  background: var(--orange-400);
+  border-color: var(--orange-400);
+  box-shadow: none;
+}
+
+.btn-outline:hover {
+  background: var(--page-surface);
+  border-color: var(--page-muted);
+}
+
+/* ---------- accents ---------- */
+
+.hero__accent {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--highlight);
+}
+
+.stack__link,
+.cr-card__link {
+  color: var(--link);
+}
+
+.stack__link svg {
+  color: var(--link);
+}
+
+/* the logo keeps its own oranges in every theme */
+.nav__mark span:first-child,
+.logo-transition__mark span:first-child {
+  background: #ee8a3c;
+}
+
+.nav__mark span:last-child,
+.logo-transition__mark span:last-child {
+  background: #f4a261;
+}
+
+.logo-transition__sq--a {
+  fill: #ee8a3c;
+  stroke: #ee8a3c;
+}
+
+.logo-transition__sq--b {
+  fill: #f4a261;
+  stroke: #f4a261;
+}
+
+/* hero overlay in the new ink navy */
+.hero {
+  --vsc-bg: 14, 23, 38;
+}
+
+.logo-transition__veil {
+  background: rgba(14, 23, 38, 0.5);
+}
+
+/* ============================== light theme ============================== */
+
+html[data-scheme='light'] {
+  color-scheme: light;
+
+  --teal: #127c74;
+  --teal-dark: #0d5f59;
+  --line: #d5e3e1;
+  --line-strong: #b9cfcc;
+
+  --orange-400: #c2410c;
+  --orange-500: #c2410c;
+  --orange-600: #9a3412;
+
+  /* old dark names: navy-950 is text on orange, the rest are surfaces */
+  --navy-950: #ffffff;
+  --navy-900: #f6faf9;
+  --navy-800: #ffffff;
+  --navy-700: #eef4f3;
+  --text: #0c2e2f;
+  --text-muted: #46605f;
+  --text-subtle: #6e8584;
+  --border: var(--line);
+
+  color: #0c2e2f;
+  background: #f6faf9;
+}
+
+html[data-scheme='light'] body,
+html[data-scheme='light'] body[data-theme='light'] {
+  --page-bg: #f6faf9;
+  --page-fg: #0c2e2f;
+  --page-muted: #46605f;
+  --page-border: var(--line);
+  --page-tint: #ffffff;
+  --page-surface: #ffffff;
+  --on-orange: #ffffff;
+  --link: var(--teal);
+  --highlight: var(--teal);
+
+  /* flat panels instead of glass */
+  --glass-bg: #ffffff;
+  --glass-bg-strong: #ffffff;
+  --glass-sheen: linear-gradient(transparent, transparent);
+  --glass-border: var(--line);
+  --glass-highlight: transparent;
+  --glass-lowlight: transparent;
+  --glass-shadow: 0 1px 2px rgba(12, 46, 47, 0.06);
+}
+
+html[data-scheme='light'] .btn-primary:hover,
+html[data-scheme='light'] .hero .btn-primary:hover {
+  background: var(--orange-600);
+  border-color: var(--orange-600);
+}
+
+/* navbar */
+html[data-scheme='light'] .nav::before {
+  background: rgba(246, 250, 249, 0.92);
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+
+@media (max-width: 960px) {
+  html[data-scheme='light'] .nav__links.is-open {
+    background: #ffffff;
+    border: 1px solid var(--line);
+  }
+}
+
+/* hero: overlay in the light ground, code-style accents darkened for a light background */
+html[data-scheme='light'] .hero {
+  --vsc-bg: 246, 250, 249;
+  --vsc-text: #0c2e2f;
+  --vsc-dim: #6e8584;
+  --vsc-blue: var(--teal);
+  --vsc-keyword: #1d5fd1;
+  --vsc-control: #6d3fc0;
+  --vsc-string: #b4470b;
+  --vsc-function: #8a6a00;
+  --vsc-variable: var(--teal);
+  --vsc-type: var(--teal);
+}
+
+/* the dark navy video, inverted into a light version of the same scene, cooled towards teal */
+html[data-scheme='light'] .hero__media video,
+html[data-scheme='light'] .hero__media img {
+  filter: invert(1) hue-rotate(180deg) saturate(0.5) brightness(1.03);
+}
+
+html[data-scheme='light'] .hero__segment {
+  color: #0c2e2f;
+}
+
+/* logo transition */
+html[data-scheme='light'] .logo-transition__veil {
+  background: rgba(246, 250, 249, 0.6);
+}
+
+html[data-scheme='light'] .logo-transition__name {
+  color: #0c2e2f;
+}
+
+/* ambient glows: fainter on light */
+html[data-scheme='light'] .ambient {
+  opacity: 0.3;
+}
+
+/* About headline words: teal instead of the orange-peach gradient */
+html[data-scheme='light'] .about__title span {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--teal);
+}
+
+/* careers + contact */
+html[data-scheme='light'] .careers {
+  --cr-line: var(--line);
+  --cr-line-strong: var(--line-strong);
+  --cr-surface: #ffffff;
+  --cr-field: #ffffff;
+  --cr-error: #b3261e;
+  --cr-shadow: 0 1px 2px rgba(12, 46, 47, 0.06);
+  --cr-shadow-hover: 0 6px 18px rgba(12, 46, 47, 0.1);
+}
+
+html[data-scheme='light'] .cr-btn--primary,
+html[data-scheme='light'] .af-submit {
+  background: var(--orange-500);
+  color: #ffffff;
+}
+
+html[data-scheme='light'] .cr-btn--primary:hover,
+html[data-scheme='light'] .af-submit:hover {
+  background: var(--orange-600);
+}
+
+html[data-scheme='light'] .cr-row--link:hover,
+html[data-scheme='light'] .cr-btn--secondary:hover {
+  background: rgba(12, 46, 47, 0.04);
+}
+
+html[data-scheme='light'] .contact__result.is-ok {
+  color: #1b7a43;
+}
+
+/* ============================== theme switch ============================== */
+
+.theme-toggle {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--page-border);
+  border-radius: 50%;
+  background: var(--page-surface);
+  color: var(--orange-500);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  transition: transform 0.2s var(--ease-out);
+}
+
+.theme-toggle:hover {
+  transform: translateY(-2px) rotate(-12deg);
+}
+
+/* smooth colour change when switching (not on first load) */
+html.theme-switching,
+html.theme-switching * {
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease !important;
+}

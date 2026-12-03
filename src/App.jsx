@@ -12,6 +12,8 @@ import Ambient from './components/Ambient.jsx'
 import { WhatsAppIcon } from './components/Icons.jsx'
 import { usePath } from './router.js'
 import './App.css'
+// last, so the colour themes override the component styles above
+import './theme.css'
 
 function Home() {
   return (
