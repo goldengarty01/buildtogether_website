@@ -1,12 +1,37 @@
 import { useEffect, useState } from 'react'
 
 // Pages this site renders itself; any other link is left to the browser.
-const ROUTES = ['/', '/about', '/careers', '/contact']
+const ROUTES = ['/', '/about', '/careers', '/contact', '/services', '/who-we-work-with', '/blogs']
 // /careers/<job-slug> and /careers/<job-slug>/applied
 const CAREER_JOB = /^\/careers\/([a-z0-9-]+)(\/applied)?\/?$/
 
+// /services/<service-slug>
+const SERVICE_PAGE = /^\/services\/([a-z0-9-]+)\/?$/
+// /who-we-work-with/<audience-or-sector-slug>
+const WHO_PAGE = /^\/who-we-work-with\/([a-z0-9-]+)\/?$/
+// /blogs/<post-slug>
+const BLOG_POST = /^\/blogs\/([a-z0-9-]+)\/?$/
+
 export function isAppRoute(pathname) {
-  return ROUTES.includes(pathname) || CAREER_JOB.test(pathname)
+  return (
+    ROUTES.includes(pathname) ||
+    [CAREER_JOB, SERVICE_PAGE, WHO_PAGE, BLOG_POST].some((re) => re.test(pathname))
+  )
+}
+
+/** The service slug of a /services/<slug> path, or null. */
+export function matchServicePage(pathname) {
+  return pathname.match(SERVICE_PAGE)?.[1] || null
+}
+
+/** The slug of a /who-we-work-with/<slug> path, or null. */
+export function matchWhoPage(pathname) {
+  return pathname.match(WHO_PAGE)?.[1] || null
+}
+
+/** The slug of a /blogs/<slug> path, or null. */
+export function matchBlogPost(pathname) {
+  return pathname.match(BLOG_POST)?.[1] || null
 }
 
 /** Splits a careers path into { slug, applied }; null when it isn't a job page. */

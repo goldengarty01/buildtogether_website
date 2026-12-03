@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { ArrowRight } from './Icons.jsx'
 import ServiceVisual from './ServiceVisual.jsx'
 import LogoTransition from './LogoTransition.jsx'
+import { SERVICES } from '../services/data.js'
 import './Services.css'
 
 const services = [
@@ -143,7 +144,7 @@ export default function Services() {
                       </li>
                     ))}
                   </ul>
-                  <a href="/services" className="stack__link">
+                  <a href={`/services/${SERVICES[i].slug}`} className="stack__link">
                     Learn more <ArrowRight size={16} />
                   </a>
                 </div>

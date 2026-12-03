@@ -6,6 +6,7 @@ import './WhoWeWorkWith.css'
 const segments = [
   {
     title: 'Startups',
+    slug: 'startups',
     colors: ['#ff8a3d', '#8b5cf6'],
     tag: 'Launch',
     body: 'For founders building from the ground up who need a scalable tech foundation without the cost of a full-time team.',
@@ -13,6 +14,7 @@ const segments = [
   },
   {
     title: 'Family Businesses',
+    slug: 'family-businesses',
     colors: ['#f59e0b', '#f43f5e'],
     tag: 'Legacy',
     body: 'For owners looking to modernize operations, expand their online reach, and secure their legacy in the digital age.',
@@ -20,6 +22,7 @@ const segments = [
   },
   {
     title: 'Healthcare',
+    slug: 'healthcare',
     colors: ['#14b8a6', '#38bdf8'],
     tag: 'Care',
     body: 'Improving patient care and streamlining operations with technology.',
@@ -27,6 +30,7 @@ const segments = [
   },
   {
     title: 'Marketing',
+    slug: 'marketing',
     colors: ['#ec4899', '#fb923c'],
     tag: 'Campaigns',
     body: 'Automating campaigns and gaining insights through data analytics.',
@@ -34,6 +38,7 @@ const segments = [
   },
   {
     title: 'Finance',
+    slug: 'finance',
     colors: ['#10b981', '#6366f1'],
     tag: 'Secure',
     body: 'Building secure and scalable financial technology solutions.',
@@ -41,6 +46,7 @@ const segments = [
   },
   {
     title: 'Hospitality & F&B',
+    slug: 'hospitality-food',
     colors: ['#fbbf24', '#ef4444'],
     tag: 'Bookings',
     body: 'Enhancing guest experiences and optimizing service delivery.',
@@ -48,6 +54,7 @@ const segments = [
   },
   {
     title: 'E-commerce',
+    slug: 'e-commerce',
     colors: ['#a855f7', '#3b82f6'],
     tag: 'Orders',
     body: 'Creating seamless online shopping experiences and driving sales.',
@@ -55,6 +62,7 @@ const segments = [
   },
   {
     title: 'Education',
+    slug: 'education',
     colors: ['#3b82f6', '#22d3ee'],
     tag: 'Learning',
     body: 'Developing innovative tools for learning and knowledge sharing.',
@@ -62,6 +70,7 @@ const segments = [
   },
   {
     title: 'Fashion',
+    slug: 'fashion',
     colors: ['#d946ef', '#f59e0b'],
     tag: 'Collections',
     body: 'Integrating technology to innovate in design, retail, and customer engagement.',
@@ -69,6 +78,7 @@ const segments = [
   },
   {
     title: 'Non-Profits (NGOs)',
+    slug: 'non-profit',
     colors: ['#22c55e', '#2dd4bf'],
     tag: 'Impact',
     body: 'Leveraging technology to amplify impact and streamline operations.',
@@ -118,8 +128,9 @@ export default function WhoWeWorkWith() {
             <div className="who__body">
               <h3>{s.title}</h3>
               <p>{s.body}</p>
-              <a href="/who-we-work-with" className="who__link">
+              <a href={`/who-we-work-with/${s.slug}`} className="who__link">
                 Learn more <ArrowRight size={16} />
+                <span className="visually-hidden"> about {s.title}</span>
               </a>
             </div>
           </li>

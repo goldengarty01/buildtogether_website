@@ -1,0 +1,118 @@
+/* Client logos sliding left to right in a seamless loop. */
+
+.clients {
+  /* no top padding: the Services section above already ends with generous space */
+  padding: 0 0 clamp(64px, 8vw, 104px);
+}
+
+.clients__title {
+  margin: 0 0 24px;
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  text-align: center;
+  color: var(--page-fg);
+}
+
+.clients__viewport {
+  overflow: hidden;
+  /* logos fade in and out at the edges */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+}
+
+.clients__track {
+  display: flex;
+  width: max-content;
+  animation: clients-slide 40s linear infinite;
+}
+
+/* pause on hover or keyboard focus so a logo is easy to click */
+.clients__viewport:hover .clients__track,
+.clients__viewport:focus-within .clients__track {
+  animation-play-state: paused;
+}
+
+/* the track holds two identical halves: moving from -50% to 0 slides everything to the right */
+@keyframes clients-slide {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.clients__set {
+  display: flex;
+  gap: 24px;
+  margin: 0;
+  padding: 6px 12px;
+  list-style: none;
+}
+
+/* every logo on an even card in the logo's own background colour (set inline), so there is no
+   box inside a box */
+.clients__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 224px;
+  height: 104px;
+  padding: 18px 28px;
+  border: 1px solid rgba(14, 23, 38, 0.08);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(14, 23, 38, 0.08);
+  transition:
+    transform 0.2s var(--ease-out),
+    box-shadow 0.2s var(--ease-out);
+}
+
+a.clients__logo:hover,
+a.clients__logo:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.35);
+}
+
+/* the card has a fixed height, so these limits scale every logo down to fit inside it */
+.clients__logo img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  user-select: none;
+}
+
+@media (max-width: 600px) {
+  .clients__logo {
+    width: 176px;
+    height: 84px;
+    padding: 14px 20px;
+  }
+}
+
+/* reduced motion: one still row that wraps */
+@media (prefers-reduced-motion: reduce) {
+  .clients__viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .clients__track {
+    width: auto;
+    animation: none;
+  }
+
+  .clients__set {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .clients__set + .clients__set,
+  .clients__set li[aria-hidden='true'] {
+    display: none;
+  }
+}
