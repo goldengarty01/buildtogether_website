@@ -3,19 +3,18 @@ import About from './components/About.jsx'
 import Hero from './components/Hero.jsx'
 import Services from './components/Services.jsx'
 import WhoWeWorkWith from './components/WhoWeWorkWith.jsx'
-import Blog from './components/Blog.jsx'
 import Careers from './components/Careers.jsx'
 import ClientsMarquee from './components/ClientsMarquee.jsx'
 import Contact from './components/Contact.jsx'
 import ThemeToggle from './components/ThemeToggle.jsx'
 import Footer from './components/Footer.jsx'
 import { ServiceDetail, ServicesOverview } from './components/ServicePages.jsx'
-import { WhoDetail, WhoOverview } from './components/AudiencePages.jsx'
+import { FinalCta, Founders, HowWeWork, SelectedWork } from './components/HomeSections.jsx'
 import { BlogList, BlogPost } from './components/BlogPages.jsx'
 import usePageTheme from './hooks/usePageTheme.js'
 import Ambient from './components/Ambient.jsx'
 import { WhatsAppIcon } from './components/Icons.jsx'
-import { matchBlogPost, matchServicePage, matchWhoPage, usePath } from './router.js'
+import { matchBlogPost, matchServicePage, usePath } from './router.js'
 import './App.css'
 // last, so the colour themes override the component styles above
 import './theme.css'
@@ -26,8 +25,12 @@ function Home() {
       <Hero />
       <Services />
       <ClientsMarquee />
+      <SelectedWork />
+      <HowWeWork />
       <WhoWeWorkWith />
-      <Blog />
+      <Founders />
+      {/* Blog hidden on the home page until new ERPNext/MIS posts are published (revamp brief) */}
+      <FinalCta />
     </>
   )
 }
@@ -49,10 +52,6 @@ function App() {
           <ServicesOverview />
         ) : matchServicePage(path) ? (
           <ServiceDetail slug={matchServicePage(path)} />
-        ) : path === '/who-we-work-with' ? (
-          <WhoOverview />
-        ) : matchWhoPage(path) ? (
-          <WhoDetail slug={matchWhoPage(path)} />
         ) : path === '/blogs' ? (
           <BlogList />
         ) : matchBlogPost(path) ? (

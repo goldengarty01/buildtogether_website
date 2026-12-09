@@ -103,7 +103,7 @@ export default function About() {
             </div>
             <div className="about__cta-actions">
               <a href="https://wa.me/919830675002" target="_blank" rel="noreferrer" className="btn btn-primary">
-                <WhatsAppIcon size={18} /> Book a Free Clarity Session
+                <WhatsAppIcon size={18} /> WhatsApp Us Directly
               </a>
               <a href="mailto:mehek@buildtogether.co.in" className="btn btn-outline">
                 Email us <ArrowRight />

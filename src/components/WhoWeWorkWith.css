@@ -245,3 +245,25 @@
     transition: none;
   }
 }
+
+/* ---------- three cards in a row (revamp) ---------- */
+
+.who__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  margin-top: 44px;
+  list-style: none;
+}
+
+.who__grid .who__card {
+  flex: none;
+}
+
+@media (max-width: 960px) {
+  .who__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,8 +1,10 @@
 // /services (overview) and /services/<slug> (one page per service).
-// Content: src/services/data.js (all from the website content brief).
+// Content: src/services/data.js and src/content/site.js.
 import { useEffect, useRef, useState } from 'react'
-import { HOW_IT_WORKS, SERVICES, SERVICES_INTRO, WHY_US, photoOf, serviceBySlug } from '../services/data.js'
+import { MORE_SERVICES, PILLAR_SERVICES, SERVICES, SERVICES_INTRO, photoOf, serviceBySlug } from '../services/data.js'
+import { HERO, PRINCIPLES } from '../content/site.js'
 import { ArrowRight, CheckIcon } from './Icons.jsx'
+import { FinalCta, PrincipleCards } from './HomeSections.jsx'
 import ServiceVisual from './ServiceVisual.jsx'
 import useTitle from '../hooks/useTitle.js'
 import './ServicePages.css'
@@ -62,59 +64,26 @@ export function ServicePhoto({ slug, alt, visuals, className = '', photo = true 
   )
 }
 
-export function Cta({ text }) {
-  return (
-    <section className="sv-cta">
-      <div className="container sv-cta__inner">
-        <p>{text}</p>
-        <a href="/contact" className="btn btn-primary">
-          Book a Free Clarity Session <ArrowRight />
-        </a>
-      </div>
-    </section>
-  )
-}
-
-export function HowItWorks() {
+/** The four delivery principles (revamp brief, "How We Work"). */
+function Principles() {
   return (
     <section className="sv-section" aria-labelledby="how-title">
       <div className="container">
+        <p className="sv-kicker">{PRINCIPLES.eyebrow}</p>
         <h2 id="how-title" className="sv-h2">
-          How it works
+          {PRINCIPLES.title}
         </h2>
-        <ol className="sv-steps">
-          {HOW_IT_WORKS.map((s, i) => (
-            <li key={s.title}>
-              <span className="sv-steps__n" aria-hidden="true">
-                {i + 1}
-              </span>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-            </li>
-          ))}
-        </ol>
+        <PrincipleCards />
       </div>
     </section>
   )
 }
 
-export function WhyUs() {
+function AuditButton() {
   return (
-    <section className="sv-section" aria-labelledby="why-title">
-      <div className="container">
-        <h2 id="why-title" className="sv-h2">
-          Why Build Together
-        </h2>
-        <ul className="sv-why">
-          {WHY_US.map((w) => (
-            <li key={w.title}>
-              <h3>{w.title}</h3>
-              <p>{w.text}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+    <a href="/contact" className="btn btn-primary">
+      {HERO.primary} <ArrowRight />
+    </a>
   )
 }
 
@@ -126,7 +95,7 @@ function ServiceCard({ s }) {
         <h3>{s.title}</h3>
         <p>{s.summary}</p>
         <a href={`/services/${s.slug}`} className="sv-link">
-          Learn more <ArrowRight size={16} />
+          {s.link || 'Learn more'} <ArrowRight size={16} />
           <span className="visually-hidden"> about {s.title}</span>
         </a>
       </div>
@@ -143,31 +112,42 @@ export function ServicesOverview() {
       <section className="sv-hero">
         <div className="container sv-hero__grid">
           <div>
-            <p className="sv-kicker">Services</p>
+            <p className="sv-kicker">What We Do</p>
             <h1 className="sv-h1">{SERVICES_INTRO.title}</h1>
             <p className="sv-lead">{SERVICES_INTRO.lead}</p>
             <div className="sv-actions">
-              <a href="/contact" className="btn btn-primary">
-                Book a Free Clarity Session <ArrowRight />
-              </a>
+              <AuditButton />
             </div>
           </div>
           <ServicePhoto slug="overview" alt="Product dashboard and code, side by side" visuals={['data', 'product']} className="sv-hero__photo" />
         </div>
       </section>
 
-      <section className="sv-section" aria-label="All services">
+      <section className="sv-section" aria-label="Core services">
         <div className="container">
           <ul className="sv-cards">
-            {SERVICES.map((s) => (
+            {PILLAR_SERVICES.map((s) => (
               <ServiceCard key={s.slug} s={s} />
             ))}
           </ul>
         </div>
       </section>
 
-      <HowItWorks />
-      <Cta text={SERVICES_INTRO.closing} />
+      <section className="sv-section" aria-labelledby="more-services-title">
+        <div className="container">
+          <h2 id="more-services-title" className="sv-h2">
+            More services
+          </h2>
+          <ul className="sv-cards">
+            {MORE_SERVICES.map((s) => (
+              <ServiceCard key={s.slug} s={s} />
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <Principles />
+      <FinalCta />
     </div>
   )
 }
@@ -205,13 +185,12 @@ export function ServiceDetail({ slug }) {
           </nav>
           <div className="sv-hero__grid">
             <div>
+              {s.eyebrow && <p className="sv-kicker">{s.eyebrow}</p>}
               <h1 className="sv-h1">{s.title}</h1>
-              <p className="sv-lead sv-lead--strong">{s.summary}</p>
-              <p className="sv-lead">{s.body}</p>
+              <p className={`sv-lead ${s.pillar ? '' : 'sv-lead--strong'}`}>{s.summary}</p>
+              {s.body && <p className="sv-lead">{s.body}</p>}
               <div className="sv-actions">
-                <a href="/contact" className="btn btn-primary">
-                  Book a Free Clarity Session <ArrowRight />
-                </a>
+                <AuditButton />
                 <a href="/services" className="btn">
                   All services
                 </a>
@@ -238,9 +217,7 @@ export function ServiceDetail({ slug }) {
         </div>
       </section>
 
-      <HowItWorks />
-
-      <WhyUs />
+      <Principles />
 
       <section className="sv-section" aria-labelledby="more-title">
         <div className="container">
@@ -263,7 +240,7 @@ export function ServiceDetail({ slug }) {
         </div>
       </section>
 
-      <Cta text={SERVICES_INTRO.closing} />
+      <FinalCta />
     </div>
   )
 }

@@ -1,19 +1,7 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight } from './Icons.jsx'
+import { ArrowRight, WhatsAppIcon } from './Icons.jsx'
+import { HERO, WHATSAPP_URL } from '../content/site.js'
 import './Hero.css'
-
-const steps = ['Idea', 'Strategy', 'Design', 'Development', 'Growth']
-
-const segments = [
-  'Startups',
-  'Family Businesses',
-  'Healthcare',
-  'E-commerce',
-  'Education',
-  'Finance',
-  'Hospitality',
-  'NGOs',
-]
 
 // "Systems connecting" loop, rendered from tools/hero-video/hero-animation.html (no AI, no stock).
 // Phones get a lighter 720p file; it's cropped to the right of centre where the panels are.
@@ -57,62 +45,43 @@ function HeroBackground() {
   )
 }
 
-function RotatingSegment() {
-  const [index, setIndex] = useState(0)
-
-  useEffect(() => {
-    const id = setInterval(() => setIndex((i) => (i + 1) % segments.length), 2600)
-    return () => clearInterval(id)
-  }, [])
-
-  return (
-    <span className="hero__segment">
-      <span key={index} className="hero__segment-word">
-        {segments[index]}
-      </span>
-      <span key={`bar-${index}`} className="hero__segment-bar" />
-    </span>
-  )
-}
-
 export default function Hero() {
   return (
     <section className="hero" id="top" data-theme-section="dark">
       <HeroBackground />
 
       <div className="container hero__content">
-        <p className="hero__steps glass" aria-label="Idea, Strategy, Design, Development, Growth">
-          {steps.map((step, i) => (
-            <span key={step} className="hero__step" style={{ animationDelay: `${0.15 + i * 0.12}s` }}>
-              {step}
-              {i < steps.length - 1 && <ArrowRight size={14} />}
+        <p className="hero__steps glass">
+          {HERO.badge.map((item, i) => (
+            <span key={item} className="hero__step" style={{ animationDelay: `${0.15 + i * 0.12}s` }}>
+              {item}
+              {i < HERO.badge.length - 1 && <span className="hero__dot" aria-hidden="true">•</span>}
             </span>
           ))}
         </p>
 
         <h1 className="hero__title reveal" style={{ animationDelay: '0.5s' }}>
-          Simplifying Tech for <span className="hero__accent">Visionary</span> Founders
+          ERPNext &amp; <span className="hero__accent">Live Business Intelligence</span> for Growing Enterprises
         </h1>
 
         <p className="hero__lead reveal" style={{ animationDelay: '0.65s' }}>
-          You have the vision. We provide the technical clarity and strategy to bring it to life.
-          Let&rsquo;s build your future, together.
+          {HERO.lead}
         </p>
 
         <div className="hero__actions reveal" style={{ animationDelay: '0.8s' }}>
           <a href="/contact" className="btn btn-primary">
-            Book a Free Clarity Session <ArrowRight />
+            {HERO.primary} <ArrowRight />
           </a>
-          <a href="#services" className="btn btn-outline">
-            Explore Services <ArrowRight />
+          <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="btn btn-outline">
+            <WhatsAppIcon size={18} /> {HERO.secondary}
           </a>
         </div>
-      </div>
 
-      <div className="container hero__footer reveal" style={{ animationDelay: '1s' }}>
-        <p>
-          Build Together works with <RotatingSegment />
-        </p>
+        <ul className="hero__trust reveal" style={{ animationDelay: '0.95s' }} aria-label="Why Build Together">
+          {HERO.trust.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
       </div>
     </section>
   )

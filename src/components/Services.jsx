@@ -2,53 +2,9 @@ import { useEffect, useRef } from 'react'
 import { ArrowRight } from './Icons.jsx'
 import ServiceVisual from './ServiceVisual.jsx'
 import LogoTransition from './LogoTransition.jsx'
-import { SERVICES } from '../services/data.js'
+import { PILLAR_SERVICES } from '../services/data.js'
+import { SERVICES_HEADER } from '../content/site.js'
 import './Services.css'
-
-const services = [
-  {
-    visual: 'roadmap',
-    eyebrow: 'Plan with Us',
-    title: 'Idea Conceptualization & Tech Roadmap',
-    body: 'Turn a raw idea into a clear, buildable plan. We define scope, pick the right stack and map every milestone before a line of code is written.',
-    points: ['Feasibility & market-fit check', 'Feature prioritisation and MVP scope', 'Phased roadmap with realistic budgets'],
-  },
-  {
-    visual: 'product',
-    eyebrow: 'Build with Us',
-    title: 'End-to-End Product Development',
-    body: 'From wireframes to launch, we design and build web and mobile products that are fast, reliable and ready to scale with your business.',
-    points: ['UX/UI design and prototyping', 'Web, mobile and backend development', 'Launch, hosting and ongoing support'],
-  },
-  {
-    visual: 'ai',
-    eyebrow: 'Innovate with Us',
-    title: 'AI Enablement & Smart Features',
-    body: 'Put AI to work where it actually pays off: assistants, recommendations and automation that make your product smarter and your team faster.',
-    points: ['AI chatbots and assistants', 'Personalisation and recommendations', 'Practical, cost-aware AI integration'],
-  },
-  {
-    visual: 'automation',
-    eyebrow: 'Automate with Us',
-    title: 'Automation & Systems Setup',
-    body: 'Replace spreadsheets and manual follow-ups with connected systems that run in the background, so you can focus on growing.',
-    points: ['CRM, ERP and tool integrations', 'Workflow and notification automation', 'Clean, documented system setup'],
-  },
-  {
-    visual: 'data',
-    eyebrow: 'Grow with Us',
-    title: 'Database Management & Data-Driven Insights',
-    body: 'Organise your data and turn it into decisions with dashboards that show what is working and where to invest next.',
-    points: ['Database design and migration', 'Live dashboards and reporting', 'Insights you can act on'],
-  },
-  {
-    visual: 'mentorship',
-    eyebrow: 'Learn with Us',
-    title: 'Tech Mentorship',
-    body: 'Make confident tech decisions without a CTO. We guide founders through stack choices, vendors, hiring and everything in between.',
-    points: ['One-on-one founder sessions', 'Vendor and proposal reviews', 'Hiring and team-building guidance'],
-  },
-]
 
 function CheckIcon() {
   return (
@@ -110,13 +66,10 @@ export default function Services() {
       <LogoTransition targetRef={headerRef} />
       <div className="container">
         <header className="services__header" ref={headerRef}>
-          <p className="services__kicker">What We Do</p>
-          <h2 className="services__title">Services Built Around Your Vision</h2>
+          <p className="services__kicker">{SERVICES_HEADER.eyebrow}</p>
+          <h2 className="services__title">{SERVICES_HEADER.title}</h2>
           <div className="services__intro">
-            <p>
-              Go from idea to impact with one partner for strategy, product, AI and automation, so
-              you never have to manage a patchwork of freelancers and agencies.
-            </p>
+            <p>{SERVICES_HEADER.lead}</p>
             <a href="/services" className="btn btn-primary">
               Explore All Services <ArrowRight />
             </a>
@@ -124,7 +77,7 @@ export default function Services() {
         </header>
 
         <ol className="stack" ref={listRef}>
-          {services.map((s, i) => (
+          {PILLAR_SERVICES.map((s, i) => (
             <li className="stack__card" key={s.title} style={{ '--i': i }}>
               <div className="stack__inner">
                 <div className="stack__visual">
@@ -135,17 +88,17 @@ export default function Services() {
                     <span>{String(i + 1).padStart(2, '0')}</span> {s.eyebrow}
                   </p>
                   <h3>{s.title}</h3>
-                  <p className="stack__body">{s.body}</p>
+                  <p className="stack__body">{s.summary}</p>
                   <ul className="stack__points">
-                    {s.points.map((pt) => (
+                    {s.deliverables.map((pt) => (
                       <li key={pt}>
                         <CheckIcon />
                         {pt}
                       </li>
                     ))}
                   </ul>
-                  <a href={`/services/${SERVICES[i].slug}`} className="stack__link">
-                    Learn more <ArrowRight size={16} />
+                  <a href={`/services/${s.slug}`} className="stack__link">
+                    {s.link} <ArrowRight size={16} />
                   </a>
                 </div>
               </div>

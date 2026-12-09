@@ -1,17 +1,72 @@
-// Service pages content. All wording comes from the website content brief (HOME "What We Do",
-// "How It Works", "Why Build Together" and the SERVICES section). "What you get" lists the
-// deliverables the brief names for each service, one per line. Nothing here is invented.
+// Service pages content.
+// PILLARS: the client's revamp brief (Section 3, word for word): headline, body, checklist, link text.
+// The other three are the earlier brief's services, kept on the /services page only ("move them to
+// a secondary Services page"); AI, Automation and Data were folded into the pillars.
 //
 // Images: each service is shown with its code-drawn illustration (ServiceVisual `visual`). A photo
 // saved as public/images/services/<slug>.jpg (or overview.jpg) replaces it automatically.
+import { SERVICES_HEADER } from '../content/site.js'
 
 export const SERVICES_INTRO = {
-  title: 'Everything between “I have an idea” and “it’s live.”',
-  lead: 'Choose one service or work with us across the whole journey. Not sure what you need? The free Clarity Session will tell you.',
-  closing: 'Not sure where to begin? Book a free session and we’ll point you to the right starting point.',
+  title: SERVICES_HEADER.title,
+  lead: SERVICES_HEADER.lead,
 }
 
-export const SERVICES = [
+const PILLARS = [
+  {
+    slug: 'erpnext',
+    pillar: true,
+    visual: 'automation',
+    eyebrow: 'ERPNext & Workflow Automation',
+    title: 'ERPNext Implementation & Custom Frappe Apps',
+    short: 'ERPNext & Automation',
+    summary:
+      'Outgrowing Tally or struggling with manual follow-ups? We design, implement, and customize ERPNext for manufacturing, warehouse, and distribution workflows—connecting your floor operations directly to accounting as a single source of truth.',
+    deliverables: [
+      'End-to-end ERPNext implementation and migration from Tally',
+      'Custom Frappe apps, mobile-ready warehouse workflows, and OCR scanning',
+      'Automated order-to-invoice, stock tracking, and reorder management',
+    ],
+    link: 'Explore ERPNext Services',
+    photoAlt: 'Order to invoice workflow',
+  },
+  {
+    slug: 'mis-dashboards',
+    pillar: true,
+    visual: 'data',
+    eyebrow: 'Automated MIS & Live Dashboards',
+    title: 'Reconciliation-Certified Management Dashboards',
+    short: 'Automated MIS & Dashboards',
+    summary:
+      'Stop waiting until the 15th of the month for Excel reports. We connect directly to ERPNext, Tally, or your existing ERP via read-only extracts to deliver live visibility into working capital, stock aging, production, and dispatch.',
+    deliverables: [
+      'Every financial metric reconciled against your trial balance',
+      'KPI definitions locked with your finance team before we build',
+      'First working dashboards live within 14 days',
+    ],
+    link: 'Explore MIS Dashboards',
+    photoAlt: 'Revenue insights dashboard',
+  },
+  {
+    slug: 'practical-ai',
+    pillar: true,
+    visual: 'ai',
+    eyebrow: 'Practical AI for Operations',
+    title: 'AI Tools That Actually Save Hours',
+    short: 'Practical AI',
+    summary:
+      'Skip the hype. We build secure, cost-aware AI tools tailored to your internal ERP and business data—so non-technical teams can query databases in plain English, automate document processing, and accelerate compliance workflows.',
+    deliverables: [
+      'Natural-language querying over your internal company databases',
+      'Automated OCR scanning for warehouse, inventory, and billing documents',
+      'Private, compliance-ready AI deployments for enterprise teams',
+    ],
+    link: 'Explore Practical AI',
+    photoAlt: 'Smart assistant answering a question',
+  },
+]
+
+const MORE = [
   {
     slug: 'tech-roadmap',
     visual: 'roadmap',
@@ -38,43 +93,6 @@ export const SERVICES = [
     photoAlt: 'Developers building software together',
   },
   {
-    slug: 'ai-enablement',
-    visual: 'ai',
-    title: 'AI Enablement & Smart Features',
-    short: 'AI Enablement',
-    summary: 'Chatbots, recommendations and smart workflows, where they genuinely pay off.',
-    body: 'We identify where AI genuinely helps, and where it doesn’t. Then we build it: chatbots, recommendation engines, document processing or smart automation, designed to scale from day one.',
-    deliverables: [
-      'Where AI genuinely helps, and where it doesn’t',
-      'Chatbots',
-      'Recommendation engines',
-      'Document processing',
-      'Smart automation',
-      'Designed to scale from day one',
-    ],
-    photoAlt: 'A person working with an AI tool on a laptop',
-  },
-  {
-    slug: 'automation',
-    visual: 'automation',
-    title: 'Automation & Systems Setup',
-    short: 'Automation & Systems',
-    summary: 'Connect your tools and remove repetitive manual work.',
-    body: 'We map where your team loses time, connect your tools, and automate repetitive tasks, so you can focus on strategy and growth.',
-    deliverables: ['A map of where your team loses time', 'Your tools connected', 'Repetitive tasks automated'],
-    photoAlt: 'A business team reviewing a workflow',
-  },
-  {
-    slug: 'data-insights',
-    visual: 'data',
-    title: 'Database Management & Data-Driven Insights',
-    short: 'Data & Insights',
-    summary: 'Clean, organised data and dashboards that help you decide faster.',
-    body: 'Your data cleaned, structured and stored properly, with dashboards built around the decisions you actually make.',
-    deliverables: ['Your data cleaned, structured and stored properly', 'Dashboards built around the decisions you actually make'],
-    photoAlt: 'A business dashboard with charts on a screen',
-  },
-  {
     slug: 'tech-mentorship',
     visual: 'mentorship',
     title: 'Tech Mentorship',
@@ -90,19 +108,12 @@ export const SERVICES = [
   },
 ]
 
-export const HOW_IT_WORKS = [
-  { title: 'Free Clarity Session', text: 'Tell us what you’re building or fixing. We’ll tell you honestly what to do first.' },
-  { title: 'Plan', text: 'We define scope, choose tools and agree a roadmap and budget before any build begins.' },
-  { title: 'Build', text: 'Short cycles with regular demos, so you see progress along the way.' },
-  { title: 'Launch & Grow', text: 'We take you live and stay on as your technical partner.' },
-]
+export const SERVICES = [...PILLARS, ...MORE]
+export const PILLAR_SERVICES = PILLARS
+export const MORE_SERVICES = MORE
 
-export const WHY_US = [
-  { title: 'You work with the people doing the work.', text: 'Our founders design and build. No layers in between.' },
-  { title: 'Business first, technology second.', text: 'We understand the problem before suggesting a solution.' },
-  { title: 'Plain language.', text: 'You’ll understand every decision you’re asked to make.' },
-  { title: 'Right-sized.', text: 'We start with the smallest version that proves the idea, then grow it.' },
-]
+// old addresses of the services folded into the pillars
+const MOVED = { automation: 'erpnext', 'data-insights': 'mis-dashboards', 'ai-enablement': 'practical-ai' }
 
-export const serviceBySlug = (slug) => SERVICES.find((s) => s.slug === slug)
+export const serviceBySlug = (slug) => SERVICES.find((s) => s.slug === (MOVED[slug] || slug))
 export const photoOf = (slug) => `/images/services/${slug}.jpg`

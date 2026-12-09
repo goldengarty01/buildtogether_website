@@ -1,19 +1,16 @@
-// Site footer. Content from the website content brief (FOOTER and CONTACT sections).
-// Left out until they exist: Our Work (hidden until real projects), LinkedIn (no address yet),
-// Privacy and Terms pages.
-import { SERVICES } from '../services/data.js'
+// Site footer. Copy from the revamp brief (Section 9: Footer).
+import { PILLAR_SERVICES } from '../services/data.js'
+import { EMAIL, FINAL_CTA, FOOTER, WHATSAPP_LABEL, WHATSAPP_URL } from '../content/site.js'
 import { ArrowRight, WhatsAppIcon } from './Icons.jsx'
 import './Footer.css'
 
-const EMAIL = 'mehek@buildtogether.co.in'
-const WHATSAPP = 'https://wa.me/919830675002'
 const YEAR = new Date().getFullYear()
 
 const COMPANY = [
-  { label: 'About', href: '/about' },
-  { label: 'Who We Work With', href: '/who-we-work-with' },
+  { label: 'Case Studies', href: '/#case-studies' },
+  { label: 'How We Work', href: '/#how-we-work' },
+  { label: 'Founders', href: '/#founders' },
   { label: 'Careers', href: '/careers' },
-  { label: 'Blog', href: '/blogs' },
   { label: 'Contact', href: '/contact' },
 ]
 
@@ -29,7 +26,7 @@ export default function Footer() {
             </span>
             Build Together
           </a>
-          <p className="footer__tagline">Simplifying Tech for Visionary Founders</p>
+          <p className="footer__tagline">{FOOTER.tagline}</p>
 
           <dl className="footer__contact">
             <div>
@@ -41,8 +38,8 @@ export default function Footer() {
             <div>
               <dt>WhatsApp</dt>
               <dd>
-                <a href={WHATSAPP} target="_blank" rel="noreferrer">
-                  +91 98306 75002
+                <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">
+                  {WHATSAPP_LABEL}
                 </a>
               </dd>
             </div>
@@ -50,10 +47,10 @@ export default function Footer() {
 
           <div className="footer__actions">
             <a href="/contact" className="footer__btn footer__btn--primary">
-              Book a Free Clarity Session <ArrowRight size={16} />
+              {FINAL_CTA.primary} <ArrowRight size={16} />
             </a>
-            <a href={WHATSAPP} target="_blank" rel="noreferrer" className="footer__btn">
-              <WhatsAppIcon size={18} /> Message us on WhatsApp
+            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="footer__btn">
+              <WhatsAppIcon size={18} /> {FINAL_CTA.secondary}
             </a>
           </div>
         </div>
@@ -61,9 +58,9 @@ export default function Footer() {
         <nav className="footer__col" aria-labelledby="footer-services">
           <h2 id="footer-services">Services</h2>
           <ul>
-            {SERVICES.map((s) => (
+            {PILLAR_SERVICES.map((s) => (
               <li key={s.slug}>
-                <a href={`/services/${s.slug}`}>{s.title}</a>
+                <a href={`/services/${s.slug}`}>{s.short}</a>
               </li>
             ))}
             <li>

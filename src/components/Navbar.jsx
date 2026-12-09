@@ -1,20 +1,21 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight, ChevronDown, MenuIcon } from './Icons.jsx'
-import { SERVICES } from '../services/data.js'
-import { AUDIENCES, SECTORS } from '../audiences/data.js'
-import { POSTS } from '../blog/posts.js'
+import { PILLAR_SERVICES } from '../services/data.js'
+import { NAV_CTA } from '../content/site.js'
 import './Navbar.css'
 
+// revamp brief: Services | Case Studies | How We Work | Founders, plus Careers. No Contact link:
+// the "Book an ERPNext & Data Audit" button opens the contact page.
+// (home sections are linked as /#id so they also work from other pages)
 const links = [
-  { label: 'Home', href: '/' },
-  { label: 'About Us', href: '/about' },
-  { label: 'Services', href: '/services', mega: 'services' },
-  { label: 'Who We Work With', href: '/who-we-work-with', mega: 'who' },
-  { label: 'Blogs', href: '/blogs', mega: 'blogs' },
+  { label: 'Services', href: '/services', mega: true },
+  { label: 'Case Studies', href: '/#case-studies' },
+  { label: 'How We Work', href: '/#how-we-work' },
+  { label: 'Founders', href: '/#founders' },
   { label: 'Careers', href: '/careers' },
 ]
 
-// "/careers", "/services" etc. stay highlighted on their sub-pages too
+// "/services" and "/careers" stay highlighted on their sub-pages too
 const isActive = (href, path) => href === path || (href !== '/' && !href.includes('#') && path.startsWith(`${href}/`))
 
 /* small line icons for the services panel, one per service */
@@ -44,14 +45,14 @@ const SERVICE_ICONS = {
     </Svg>
   ),
   // sparkle
-  'ai-enablement': (
+  'practical-ai': (
     <Svg>
       <path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8Z" />
       <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z" />
     </Svg>
   ),
   // connected steps
-  automation: (
+  erpnext: (
     <Svg>
       <rect x="3" y="3" width="7" height="6" rx="1.5" />
       <rect x="14" y="15" width="7" height="6" rx="1.5" />
@@ -59,7 +60,7 @@ const SERVICE_ICONS = {
     </Svg>
   ),
   // bar chart
-  'data-insights': (
+  'mis-dashboards': (
     <Svg>
       <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
     </Svg>
@@ -73,70 +74,25 @@ const SERVICE_ICONS = {
   ),
 }
 
-function LineIcon({ d }) {
-  return (
-    <Svg>
-      <path d={d} />
-    </Svg>
-  )
-}
-
-// what each panel shows: groups of links, each with an icon or a thumbnail
-const MENUS = {
-  services: [
-    {
-      cols: 3,
-      items: SERVICES.map((s) => ({ href: `/services/${s.slug}`, label: s.title, icon: SERVICE_ICONS[s.slug] })),
-    },
-  ],
-  who: [
-    {
-      label: 'Who we work with',
-      cols: 1,
-      items: AUDIENCES.map((a) => ({ href: `/who-we-work-with/${a.slug}`, label: a.title, icon: <LineIcon d={a.icon} /> })),
-    },
-    {
-      label: 'Sectors we work in',
-      cols: 3,
-      secondary: true,
-      items: SECTORS.map((s) => ({ href: `/who-we-work-with/${s.slug}`, label: s.title, icon: <LineIcon d={s.icon} /> })),
-    },
-  ],
-  blogs: [
-    {
-      cols: 3,
-      items: POSTS.map((p) => ({ href: `/blogs/${p.slug}`, label: p.title, image: p.image })),
-    },
-  ],
-}
-
-/** Full-width panel that opens under the bar on hover or keyboard focus. */
-function MegaMenu({ menu, path, onNavigate }) {
-  const groups = MENUS[menu]
+/** Full-width services panel (the three core services) that opens under the bar on hover or focus. */
+function ServicesMenu({ path, onNavigate }) {
   return (
     <div className="nav__mega">
-      <div className={`container nav__mega-inner ${groups.length > 1 ? 'has-groups' : ''}`}>
-        {groups.map((g, gi) => (
-          <div key={gi} className={`nav__mega-group ${g.secondary ? 'is-secondary' : ''}`}>
-            {g.label && <p className="nav__mega-label">{g.label}</p>}
-            <ul className="nav__mega-grid" style={{ '--cols': g.cols }}>
-              {g.items.map((item) => (
-                <li key={item.href}>
-                  <a href={item.href} className={path === item.href ? 'is-current' : ''} onClick={onNavigate}>
-                    {item.image ? (
-                      <span className="nav__mega-thumb">
-                        <img src={item.image} alt="" loading="lazy" />
-                      </span>
-                    ) : (
-                      <span className="nav__mega-icon">{item.icon}</span>
-                    )}
-                    <span className="nav__mega-text">{item.label}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+      <div className="container nav__mega-inner">
+        <ul className="nav__mega-grid">
+          {PILLAR_SERVICES.map((s) => (
+            <li key={s.slug}>
+              <a
+                href={`/services/${s.slug}`}
+                className={path === `/services/${s.slug}` ? 'is-current' : ''}
+                onClick={onNavigate}
+              >
+                <span className="nav__mega-icon">{SERVICE_ICONS[s.slug]}</span>
+                <span className="nav__mega-text">{s.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   )
@@ -192,7 +148,7 @@ export default function Navbar({ path }) {
                 >
                   {link.label} <ChevronDown />
                 </a>
-                <MegaMenu menu={link.mega} path={path} onNavigate={shutMega} />
+                <ServicesMenu path={path} onNavigate={shutMega} />
               </div>
             ) : (
               <a
@@ -206,7 +162,7 @@ export default function Navbar({ path }) {
             ),
           )}
           <a href="/contact" className="btn btn-primary nav__cta">
-            Book a Call <ArrowRight size={16} />
+            {NAV_CTA} <ArrowRight size={16} />
           </a>
         </nav>
 

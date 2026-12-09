@@ -199,10 +199,6 @@ html[data-scheme='light'] .hero__media img {
   filter: invert(1) hue-rotate(180deg) saturate(0.5) brightness(1.03);
 }
 
-html[data-scheme='light'] .hero__segment {
-  color: #0c2e2f;
-}
-
 /* logo transition */
 html[data-scheme='light'] .logo-transition__veil {
   background: rgba(246, 250, 249, 0.6);

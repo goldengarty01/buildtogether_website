@@ -1,8 +1,7 @@
 // /blogs (all posts) and /blogs/<slug> (one article). Content: src/blog/posts.js.
 import { BLOG_INTRO, POSTS, postBySlug, readingTime } from '../blog/posts.js'
-import { SERVICES_INTRO } from '../services/data.js'
 import { ArrowRight } from './Icons.jsx'
-import { Cta } from './ServicePages.jsx'
+import { FinalCta } from './HomeSections.jsx'
 import useTitle from '../hooks/useTitle.js'
 import './ServicePages.css'
 import './BlogPages.css'
@@ -52,7 +51,7 @@ export function BlogList() {
         </div>
       </section>
 
-      <Cta text={SERVICES_INTRO.closing} />
+      <FinalCta />
     </div>
   )
 }
@@ -135,7 +134,7 @@ export function BlogPost({ slug }) {
         </div>
       </section>
 
-      <Cta text={SERVICES_INTRO.closing} />
+      <FinalCta />
     </div>
   )
 }

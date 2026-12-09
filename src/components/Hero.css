@@ -86,9 +86,9 @@
 }
 
 .hero__title {
-  max-width: 780px;
+  max-width: 900px;
   margin: 0 0 24px;
-  font-size: clamp(40px, 6.4vw, 84px);
+  font-size: clamp(36px, 5.2vw, 68px);
   font-weight: 800;
   line-height: 1.04;
   letter-spacing: -0.03em;
@@ -102,7 +102,7 @@
 }
 
 .hero__lead {
-  max-width: 620px;
+  max-width: 680px;
   margin: 0 0 40px;
   font-size: clamp(17px, 1.5vw, 20px);
   line-height: 1.6;
@@ -159,46 +159,38 @@
   color: var(--vsc-variable);
 }
 
-/* ---------- "works with" rotating line ---------- */
+/* ---------- trust strip under the buttons ---------- */
 
-.hero__footer {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 40px;
-  text-align: center;
-}
-
-.hero__footer p {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 500;
+.hero__trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  font-weight: 600;
   color: var(--vsc-text);
 }
 
-.hero__segment {
-  position: relative;
-  display: inline-block;
-  min-width: 10ch;
-  text-align: left;
-  color: #fff;
-  font-weight: 700;
+.hero__trust li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.hero__segment-word {
-  display: inline-block;
-  animation: segment-in 0.45s var(--ease-out);
+/* a small orange tick mark before each item */
+.hero__trust li::before {
+  content: '';
+  width: 14px;
+  height: 8px;
+  border-left: 2px solid var(--orange-500);
+  border-bottom: 2px solid var(--orange-500);
+  transform: translateY(-2px) rotate(-45deg);
 }
 
-.hero__segment-bar {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -6px;
-  height: 2px;
-  background: var(--vsc-blue);
-  transform-origin: left;
-  animation: segment-bar 2.6s linear;
+.hero__dot {
+  color: var(--vsc-dim);
 }
 
 /* ---------- entrance animations ---------- */
@@ -220,35 +212,10 @@
   }
 }
 
-@keyframes segment-in {
-  from {
-    opacity: 0;
-    transform: translateY(60%);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes segment-bar {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .reveal,
-  .hero__step,
-  .hero__segment-word {
+  .hero__step {
     opacity: 1;
-    animation: none;
-  }
-
-  .hero__segment-bar {
     animation: none;
   }
 }
@@ -295,14 +262,13 @@
     justify-content: center;
   }
 
-  /* in normal flow on phones so it can't collide with the chat button */
-  .hero__footer {
-    position: static;
-    margin-top: 40px;
-    text-align: left;
-  }
-
-  .hero__footer p {
-    font-size: 15px;
+  /* two columns, so the list stays short above the fixed corner buttons */
+  .hero__trust {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 12px;
+    margin-top: 24px;
+    font-size: 13px;
+    line-height: 1.3;
   }
 }

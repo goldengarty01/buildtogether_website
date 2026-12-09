@@ -4,6 +4,7 @@
 import { useEffect, useState } from 'react'
 import Turnstile from './Turnstile.jsx'
 import { WhatsAppIcon } from './Icons.jsx'
+import { FINAL_CTA, HERO } from '../content/site.js'
 import './Careers.css'
 import './Contact.css'
 
@@ -66,11 +67,8 @@ export default function Contact() {
     <div className="careers contact" data-theme-section="dark">
       <div className="container cr-page contact__layout">
         <header className="contact__intro">
-          <h1 className="cr-h1">Let’s talk about what you’re building.</h1>
-          <p className="cr-lead">
-            Book a free 30 minute Clarity Session. Tell us about your idea, product or process, and we’ll give you an
-            honest view of what to do first. No obligation.
-          </p>
+          <h1 className="cr-h1">{HERO.primary}</h1>
+          <p className="cr-lead">{FINAL_CTA.lead}</p>
           <dl className="contact__ways">
             <div>
               <dt>Email</dt>
