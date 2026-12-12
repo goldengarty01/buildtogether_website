@@ -110,6 +110,9 @@ export const FOUNDERS = {
     {
       name: 'Mehek Tulsyan',
       initials: 'MT',
+      photo: '/images/founders/mehek-tulsyan.png',
+      // where the face sits in the square photo, for the round crop
+      photoPosition: '50% 40%',
       role: 'Co-Founder (Data & AI Architecture)',
       points: [
         'Leads data architecture, analytics, and AI solution design.',
@@ -120,6 +123,8 @@ export const FOUNDERS = {
     {
       name: 'Vipul Nagpal',
       initials: 'VN',
+      photo: '/images/founders/vipul-nagpal.png',
+      photoPosition: '45% 45%',
       role: 'Co-Founder (ERPNext & Operations Delivery)',
       points: [
         'Leads ERPNext implementation, backend integration, and delivery engineering.',

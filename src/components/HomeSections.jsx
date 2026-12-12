@@ -93,10 +93,19 @@ export function Founders() {
           {FOUNDERS.people.map((f) => (
             <li key={f.name} className="hs-founder">
               <div className="hs-founder__top">
-                {/* initials until the founders' photos are supplied */}
-                <span className="hs-founder__avatar" aria-hidden="true">
-                  {f.initials}
-                </span>
+                {f.photo ? (
+                  <img
+                    className="hs-founder__avatar hs-founder__avatar--photo"
+                    src={f.photo}
+                    alt={f.name}
+                    loading="lazy"
+                    style={{ objectPosition: f.photoPosition }}
+                  />
+                ) : (
+                  <span className="hs-founder__avatar" aria-hidden="true">
+                    {f.initials}
+                  </span>
+                )}
                 <div>
                   <h3>{f.name}</h3>
                   <p>{f.role}</p>

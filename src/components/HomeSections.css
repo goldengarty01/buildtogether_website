@@ -168,14 +168,23 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 72px;
-  height: 72px;
+  width: 96px;
+  height: 96px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--orange-500), #f4a261);
   color: var(--on-orange, #fff);
   font-size: 24px;
   font-weight: 800;
   letter-spacing: 0.02em;
+}
+
+.hs-founder__avatar--photo {
+  display: block;
+  object-fit: cover;
+  object-position: center 25%;
+  border: 3px solid var(--page-surface);
+  outline: 2px solid var(--orange-500);
+  background: var(--page-bg);
 }
 
 .hs-founder h3 {

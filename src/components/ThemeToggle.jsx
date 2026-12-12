@@ -1,11 +1,11 @@
 import { useState } from 'react'
 
-// Corner switch between the dark theme and the warm light one (theme-light.css).
+// Corner switch between the light theme (the default) and the dark one (theme.css).
 // The choice is kept in this browser only; index.html applies it before the page paints.
 const KEY = 'bt-scheme'
 
 function current() {
-  return document.documentElement.dataset.scheme === 'light' ? 'light' : 'dark'
+  return document.documentElement.dataset.scheme === 'dark' ? 'dark' : 'light'
 }
 
 function SunIcon() {
