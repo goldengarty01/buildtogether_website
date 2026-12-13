@@ -2,7 +2,8 @@ import { useState } from 'react'
 
 // Corner switch between the light theme (the default) and the dark one (theme.css).
 // The choice is kept in this browser only; index.html applies it before the page paints.
-const KEY = 'bt-scheme'
+// renamed from 'bt-scheme' when light became the default, so earlier "dark" choices are dropped once
+const KEY = 'bt-theme'
 
 function current() {
   return document.documentElement.dataset.scheme === 'dark' ? 'dark' : 'light'

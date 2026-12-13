@@ -10,7 +10,8 @@ import './LogoTransition.css'
  *      is sharp, around them it stays blurred;
  *   3. the camera flies into the first square until it covers the screen, and the heading has
  *      risen into place.
- * Scrolling back above the heading resets it so it can play again. Reduced motion: no overlay.
+ * Scrolling back above the heading resets it so it can play again. Reduced motion, or a heading
+ * already on screen when the page opens: no overlay, the heading is simply shown.
  */
 
 const DURATION = 1500
@@ -44,13 +45,15 @@ export default function LogoTransition({ targetRef }) {
     let played = false
     let frame = 0
 
-    const check = () => {
+    const check = (onLoad = false) => {
       frame = 0
       const r = heading.getBoundingClientRect()
       const vh = window.innerHeight
       if (!played && r.top < vh * 0.62 && r.bottom > 0) {
         played = true
-        setPlaying(true)
+        // already on screen when the page opens (tall screens): show it, no zoom over the hero
+        if (onLoad) heading.classList.add('is-revealed')
+        else setPlaying(true)
       } else if (played && r.top > vh) {
         // back above it: reset so it plays again next time
         played = false
@@ -58,9 +61,9 @@ export default function LogoTransition({ targetRef }) {
       }
     }
     const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(check)
+      if (!frame) frame = requestAnimationFrame(() => check())
     }
-    check()
+    check(true)
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll)
     return () => {

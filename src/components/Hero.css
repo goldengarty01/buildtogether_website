@@ -220,6 +220,18 @@
   }
 }
 
+/* ---------- tall screens wider than a phone ----------
+   A phone in "desktop site" mode (or a tablet held upright) reports a wide but very tall screen.
+   Filling 100% of that height leaves big empty bands above and below the text, so there the
+   hero just wraps its content and the next section follows. Laptops (wider than tall) and the
+   normal phone layout (768px and under) don't match this and are unchanged. */
+@media (min-width: 769px) and (max-aspect-ratio: 1/1) {
+  .hero {
+    min-height: 0;
+    padding: calc(var(--nav-height) + 72px) 0 96px;
+  }
+}
+
 /* ---------- mobile ---------- */
 
 @media (max-width: 768px) {

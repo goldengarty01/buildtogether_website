@@ -5,7 +5,7 @@
     <script>
       // light is the default; apply a saved "dark" choice before the page paints (see ThemeToggle.jsx)
       try {
-        if (localStorage.getItem('bt-scheme') === 'dark') document.documentElement.dataset.scheme = 'dark'
+        if (localStorage.getItem('bt-theme') === 'dark') document.documentElement.dataset.scheme = 'dark'
       } catch (e) {}
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
