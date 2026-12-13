@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, WhatsAppIcon } from './Icons.jsx'
-import { HERO, WHATSAPP_URL } from '../content/site.js'
+import { ArrowRight, WhatsAppIcon } from '../Icons/Icons.jsx'
+import { HERO, WHATSAPP_URL } from '../../content/site.js'
 import './Hero.css'
 
 // "Systems connecting" loop, rendered from tools/hero-video/hero-animation.html (no AI, no stock).

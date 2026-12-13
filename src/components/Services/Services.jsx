@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react'
-import { ArrowRight } from './Icons.jsx'
-import ServiceVisual from './ServiceVisual.jsx'
-import LogoTransition from './LogoTransition.jsx'
-import { PILLAR_SERVICES } from '../services/data.js'
-import { SERVICES_HEADER } from '../content/site.js'
+import { ArrowRight } from '../Icons/Icons.jsx'
+import ServiceVisual from '../ServiceVisual/ServiceVisual.jsx'
+import LogoTransition from '../LogoTransition/LogoTransition.jsx'
+import { PILLAR_SERVICES } from '../../services/data.js'
+import { SERVICES_HEADER } from '../../content/site.js'
 import './Services.css'
 
 function CheckIcon() {

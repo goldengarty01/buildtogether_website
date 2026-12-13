@@ -1,4 +1,4 @@
-import { ArrowRight } from './Icons.jsx'
+import { ArrowRight } from '../Icons/Icons.jsx'
 import './CarouselArrows.css'
 
 export default function CarouselArrows({ atStart, atEnd, onPrev, onNext }) {

@@ -1,9 +1,9 @@
 // /blogs (all posts) and /blogs/<slug> (one article). Content: src/blog/posts.js.
-import { BLOG_INTRO, POSTS, postBySlug, readingTime } from '../blog/posts.js'
-import { ArrowRight } from './Icons.jsx'
-import { FinalCta } from './HomeSections.jsx'
-import useTitle from '../hooks/useTitle.js'
-import './ServicePages.css'
+import { BLOG_INTRO, POSTS, postBySlug, readingTime } from '../../blog/posts.js'
+import { ArrowRight } from '../Icons/Icons.jsx'
+import { FinalCta } from '../HomeSections/HomeSections.jsx'
+import useTitle from '../../hooks/useTitle.js'
+import '../ServicePages/ServicePages.css'
 import './BlogPages.css'
 
 function PostCard({ post }) {

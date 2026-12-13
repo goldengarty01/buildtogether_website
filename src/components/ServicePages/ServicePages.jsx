@@ -1,12 +1,12 @@
 // /services (overview) and /services/<slug> (one page per service).
 // Content: src/services/data.js and src/content/site.js.
 import { useEffect, useRef, useState } from 'react'
-import { MORE_SERVICES, PILLAR_SERVICES, SERVICES, SERVICES_INTRO, photoOf, serviceBySlug } from '../services/data.js'
-import { HERO, PRINCIPLES } from '../content/site.js'
-import { ArrowRight, CheckIcon } from './Icons.jsx'
-import { FinalCta, PrincipleCards } from './HomeSections.jsx'
-import ServiceVisual from './ServiceVisual.jsx'
-import useTitle from '../hooks/useTitle.js'
+import { MORE_SERVICES, PILLAR_SERVICES, SERVICES, SERVICES_INTRO, photoOf, serviceBySlug } from '../../services/data.js'
+import { HERO, PRINCIPLES } from '../../content/site.js'
+import { ArrowRight, CheckIcon } from '../Icons/Icons.jsx'
+import { FinalCta, PrincipleCards } from '../HomeSections/HomeSections.jsx'
+import ServiceVisual from '../ServiceVisual/ServiceVisual.jsx'
+import useTitle from '../../hooks/useTitle.js'
 import './ServicePages.css'
 
 // Illustration drawn at a fixed design width, then scaled to fit whatever box it sits in

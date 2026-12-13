@@ -1,4 +1,4 @@
-import { ArrowRight, WhatsAppIcon } from './Icons.jsx'
+import { ArrowRight, WhatsAppIcon } from '../Icons/Icons.jsx'
 import './About.css'
 
 const founders = [

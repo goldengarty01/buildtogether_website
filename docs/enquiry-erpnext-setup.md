@@ -10,7 +10,7 @@ Quotation and Sales Order are done by the sales team in ERPNext (guide section 5
 
 | Piece | Where |
 |---|---|
-| Form | [`src/components/Contact.jsx`](../src/components/Contact.jsx) (`/contact`) |
+| Form | [`src/components/Contact/Contact.jsx`](../src/components/Contact/Contact.jsx) (`/contact`) |
 | Route (guide 6.5) | [`server/enquiry.js`](../server/enquiry.js), Vercel entry [`api/enquiry.js`](../api/enquiry.js) |
 | ERPNext method (guide 6.4) | buildtogether app, `buildtogether/website/public.py` (branch `feat/website-enquiry`) |
 

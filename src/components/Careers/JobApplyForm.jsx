@@ -1,13 +1,13 @@
 // The HRMS "Job Application" web form, rendered field by field from APPLICATION_FORM.
 // Labels and required flags are Frappe's; Link dropdowns are filled from Frappe.
 import { useEffect, useRef, useState } from 'react'
-import { applyToJob, getOptions } from '../careers/api.js'
-import { validateApplication } from '../careers/validate.js'
-import { APPLICATION_FORM, RESUME_EXTENSIONS, RESUME_MAX_BYTES } from '../careers/contract.js'
-import { fileSize } from '../careers/format.js'
-import { navigate } from '../router.js'
-import { CloseIcon, FileIcon, SendIcon, UploadIcon } from './Icons.jsx'
-import Turnstile from './Turnstile.jsx'
+import { applyToJob, getOptions } from '../../careers/api.js'
+import { validateApplication } from '../../careers/validate.js'
+import { APPLICATION_FORM, RESUME_EXTENSIONS, RESUME_MAX_BYTES } from '../../careers/contract.js'
+import { fileSize } from '../../careers/format.js'
+import { navigate } from '../../router.js'
+import { CloseIcon, FileIcon, SendIcon, UploadIcon } from '../Icons/Icons.jsx'
+import Turnstile from '../Turnstile/Turnstile.jsx'
 
 function checkFile(file) {
   if (!RESUME_EXTENSIONS.some((ext) => file.name.toLowerCase().endsWith(ext))) return 'Please upload a PDF or DOCX file.'

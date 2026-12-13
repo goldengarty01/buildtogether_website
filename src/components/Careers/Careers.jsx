@@ -2,9 +2,9 @@
 // jobs pages and Job Application web form (Job Openings, Apply Now, Salary Range,
 // Closes On, Opening closed., Thank you for applying.) or the old site's card design.
 import { useEffect, useState } from 'react'
-import { listJobs, getJob } from '../careers/api.js'
-import { excerpt, formatDate, formatPay, sanitizeHtml } from '../careers/format.js'
-import { matchCareerJob } from '../router.js'
+import { listJobs, getJob } from '../../careers/api.js'
+import { excerpt, formatDate, formatPay, sanitizeHtml } from '../../careers/format.js'
+import { matchCareerJob } from '../../router.js'
 import JobApplyForm from './JobApplyForm.jsx'
 import {
   ArrowLeft,
@@ -18,7 +18,7 @@ import {
   MegaphoneIcon,
   PaletteIcon,
   ServerIcon,
-} from './Icons.jsx'
+} from '../Icons/Icons.jsx'
 import './Careers.css'
 
 function useTitle(title) {

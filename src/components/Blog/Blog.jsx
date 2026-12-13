@@ -1,7 +1,7 @@
-import { ArrowRight } from './Icons.jsx'
-import CarouselArrows from './CarouselArrows.jsx'
-import useCarousel from '../hooks/useCarousel.js'
-import { BLOG_INTRO, POSTS as posts } from '../blog/posts.js'
+import { ArrowRight } from '../Icons/Icons.jsx'
+import CarouselArrows from '../CarouselArrows/CarouselArrows.jsx'
+import useCarousel from '../../hooks/useCarousel.js'
+import { BLOG_INTRO, POSTS as posts } from '../../blog/posts.js'
 import './Blog.css'
 
 export default function Blog() {

@@ -1,5 +1,5 @@
 // "Who We Work With": the revamp brief's three audiences (copy in src/content/site.js).
-import { WHO } from '../content/site.js'
+import { WHO } from '../../content/site.js'
 import './WhoWeWorkWith.css'
 
 export default function WhoWeWorkWith() {

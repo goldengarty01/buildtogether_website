@@ -2,10 +2,10 @@
 // Wording: headline, intro, email, button from the website content brief (CONTACT section);
 // fields, limits and messages from "Build Together CRM Flow Guide" (Table 10, sections 6.4-6.5).
 import { useEffect, useState } from 'react'
-import Turnstile from './Turnstile.jsx'
-import { WhatsAppIcon } from './Icons.jsx'
-import { FINAL_CTA, HERO } from '../content/site.js'
-import './Careers.css'
+import Turnstile from '../Turnstile/Turnstile.jsx'
+import { WhatsAppIcon } from '../Icons/Icons.jsx'
+import { FINAL_CTA, HERO } from '../../content/site.js'
+import '../Careers/Careers.css'
 import './Contact.css'
 
 const EMAIL = 'mehek@buildtogether.co.in'

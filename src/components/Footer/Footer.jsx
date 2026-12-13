@@ -1,7 +1,7 @@
 // Site footer. Copy from the revamp brief (Section 9: Footer).
-import { PILLAR_SERVICES } from '../services/data.js'
-import { EMAIL, FINAL_CTA, FOOTER, WHATSAPP_LABEL, WHATSAPP_URL } from '../content/site.js'
-import { ArrowRight, WhatsAppIcon } from './Icons.jsx'
+import { PILLAR_SERVICES } from '../../services/data.js'
+import { EMAIL, FINAL_CTA, FOOTER, WHATSAPP_LABEL, WHATSAPP_URL } from '../../content/site.js'
+import { ArrowRight, WhatsAppIcon } from '../Icons/Icons.jsx'
 import './Footer.css'
 
 const YEAR = new Date().getFullYear()

@@ -1,7 +1,7 @@
 // Home sections added in the revamp brief: Selected Work, How We Work, Meet the Founders and the
 // closing sprint banner. Copy: src/content/site.js.
-import { CASE_STUDIES, FINAL_CTA, FOUNDERS, PRINCIPLES, WHATSAPP_URL } from '../content/site.js'
-import { ArrowRight, WhatsAppIcon } from './Icons.jsx'
+import { CASE_STUDIES, FINAL_CTA, FOUNDERS, PRINCIPLES, WHATSAPP_URL } from '../../content/site.js'
+import { ArrowRight, WhatsAppIcon } from '../Icons/Icons.jsx'
 import './HomeSections.css'
 
 function SectionHead({ eyebrow, title, lead, id }) {

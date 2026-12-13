@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, ChevronDown, MenuIcon } from './Icons.jsx'
-import { PILLAR_SERVICES } from '../services/data.js'
-import { NAV_CTA } from '../content/site.js'
+import { ArrowRight, ChevronDown, MenuIcon } from '../Icons/Icons.jsx'
+import { PILLAR_SERVICES } from '../../services/data.js'
+import { NAV_CTA } from '../../content/site.js'
 import './Navbar.css'
 
 // revamp brief: Services | Case Studies | How We Work | Founders, plus Careers. No Contact link:
