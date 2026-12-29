@@ -3,8 +3,8 @@
 // fields, limits and messages from "Build Together CRM Flow Guide" (Table 10, sections 6.4-6.5).
 import { useEffect, useState } from 'react'
 import Turnstile from '../Turnstile/Turnstile.jsx'
-import { WhatsAppIcon } from '../Icons/Icons.jsx'
-import { FINAL_CTA, HERO } from '../../content/site.js'
+import { ArrowRight, CalendarIcon, MailIcon, WhatsAppIcon } from '../Icons/Icons.jsx'
+import { BOOKING_URL, FINAL_CTA, HERO } from '../../content/site.js'
 import '../Careers/Careers.css'
 import './Contact.css'
 
@@ -69,22 +69,45 @@ export default function Contact() {
         <header className="contact__intro">
           <h1 className="cr-h1">{HERO.primary}</h1>
           <p className="cr-lead">{FINAL_CTA.lead}</p>
-          <dl className="contact__ways">
-            <div>
-              <dt>Email</dt>
-              <dd>
-                <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-              </dd>
-            </div>
-            <div>
-              <dt>WhatsApp</dt>
-              <dd>
-                <a href={WHATSAPP} target="_blank" rel="noreferrer" className="contact__whatsapp">
-                  <WhatsAppIcon size={18} /> WhatsApp
-                </a>
-              </dd>
-            </div>
-          </dl>
+          <ul className="contact__ways" aria-label="Other ways to reach us">
+            <li>
+              <a href={BOOKING_URL} target="_blank" rel="noreferrer" className="contact__way contact__way--featured">
+                <span className="contact__way-icon">
+                  <CalendarIcon size={22} />
+                </span>
+                <span className="contact__way-text">
+                  <span className="contact__way-tag">Fastest way to start</span>
+                  <strong>Book a 15-min slot</strong>
+                  <span>Pick a time on our calendar</span>
+                </span>
+                <ArrowRight size={18} />
+              </a>
+            </li>
+            <li>
+              <a href={WHATSAPP} target="_blank" rel="noreferrer" className="contact__way contact__way--whatsapp">
+                <span className="contact__way-icon">
+                  <WhatsAppIcon size={22} />
+                </span>
+                <span className="contact__way-text">
+                  <strong>WhatsApp</strong>
+                  <span>Chat with us directly</span>
+                </span>
+                <ArrowRight size={18} />
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${EMAIL}`} className="contact__way contact__way--email">
+                <span className="contact__way-icon">
+                  <MailIcon size={22} />
+                </span>
+                <span className="contact__way-text">
+                  <strong>Email</strong>
+                  <span>{EMAIL}</span>
+                </span>
+                <ArrowRight size={18} />
+              </a>
+            </li>
+          </ul>
         </header>
 
         <form id="enquiry" className="af-card" onSubmit={onSubmit}>

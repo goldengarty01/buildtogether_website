@@ -5,6 +5,10 @@ export const WHATSAPP_URL = 'https://wa.me/919830675002'
 export const WHATSAPP_LABEL = '+91 98306 75002'
 export const EMAIL = 'mehek@buildtogether.co.in'
 
+// Mehek's Google Calendar booking page, opened from the contact page.
+// (The website's own booking screen is parked on the git branch feature/website-booking.)
+export const BOOKING_URL = 'https://calendar.app.google/pYQh1psdbTw6gApu9'
+
 export const NAV_CTA = 'Book an ERPNext & Data Audit'
 
 export const HERO = {
