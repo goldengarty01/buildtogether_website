@@ -13,9 +13,7 @@ import { FinalCta, Founders, HowWeWork, SelectedWork } from './components/HomeSe
 import { BlogList, BlogPost } from './components/BlogPages/BlogPages.jsx'
 import usePageTheme from './hooks/usePageTheme.js'
 import Ambient from './components/Ambient/Ambient.jsx'
-import { WhatsAppIcon } from './components/Icons/Icons.jsx'
 import { matchBlogPost, matchServicePage, usePath } from './router.js'
-import './App.css'
 // last, so the colour themes override the component styles above
 import './theme.css'
 
@@ -64,15 +62,6 @@ function App() {
       </main>
       <Footer />
       <ThemeToggle />
-      <a
-        className="chat-fab"
-        href="https://wa.me/919830675002"
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Chat with us on WhatsApp"
-      >
-        <WhatsAppIcon /> <span>Chat</span>
-      </a>
     </>
   )
 }

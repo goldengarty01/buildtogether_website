@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Chat widget test page | Build Together</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+        line-height: 1.6;
+        color: #1d2430;
+        background: #f4f5f7;
+      }
+      body.dark {
+        color: #e8ecf2;
+        background: #0e1726;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 48px 24px 160px;
+      }
+      h1 {
+        margin-top: 0;
+      }
+      code {
+        background: rgba(127, 127, 127, 0.15);
+        padding: 1px 5px;
+        border-radius: 4px;
+        overflow-wrap: anywhere;
+      }
+      ul.links li {
+        margin: 4px 0;
+      }
+      a {
+        color: #e8742a;
+      }
+      .card {
+        margin: 24px 0;
+        padding: 20px;
+        border-radius: 12px;
+        background: rgba(127, 127, 127, 0.08);
+      }
+      button.open {
+        padding: 10px 16px;
+        border-radius: 10px;
+        border: 0;
+        background: #0c2e2f;
+        color: #fff;
+        font: inherit;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Chat widget test page</h1>
+      <p>
+        This page stands in for an outside website (like the Hostinger site). It loads the
+        widget the same way that site will, with one <code>&lt;script&gt;</code> tag. Nothing on the
+        main Build Together site changes.
+      </p>
+
+      <div class="card">
+        <strong>Current settings:</strong>
+        <div id="settings"></div>
+      </div>
+
+      <p>Try these versions:</p>
+      <ul class="links">
+        <li><a href="?">Demo mode, light (default)</a></li>
+        <li><a href="?theme=dark">Demo mode, dark</a></li>
+        <li><a href="?position=left">Bubble on the left</a></li>
+        <li><a href="?offset=80">Raised 80px (to sit above another floating button)</a></li>
+        <li>
+          Real backend, once it exists:
+          <code>?endpoint=https://buildtogether.frappe.cloud/api/method/…</code>
+        </li>
+      </ul>
+
+      <p>
+        <button class="open" type="button" onclick="BuildTogetherChat.open()">
+          Open the chat from a page button
+        </button>
+      </p>
+
+      <p style="opacity: 0.7">
+        Filler text so the page scrolls, to check the bubble stays fixed in the corner.
+      </p>
+      <p style="opacity: 0.4">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt
+        ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation
+        ullamco laboris nisi ut aliquip ex ea commodo consequat.
+      </p>
+      <p style="opacity: 0.4">
+        Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat
+        nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia
+        deserunt mollit anim id est laborum.
+      </p>
+    </main>
+
+    <script>
+      // Build the same <script> tag a real site would use, from this page's URL
+      ;(function () {
+        var q = new URLSearchParams(location.search)
+        var s = document.createElement('script')
+        s.src = 'chat-widget.js'
+        var shown = []
+        ;['endpoint', 'theme', 'position', 'offset'].forEach(function (k) {
+          var v = q.get(k)
+          if (v) {
+            s.setAttribute('data-' + k, v)
+            shown.push(k + ' = ' + v)
+          }
+        })
+        if (q.get('theme') === 'dark') document.body.classList.add('dark')
+        document.getElementById('settings').textContent = shown.length
+          ? shown.join(', ')
+          : 'none (demo mode, light theme, bottom right)'
+        document.body.appendChild(s)
+      })()
+    </script>
+  </body>
+</html>
